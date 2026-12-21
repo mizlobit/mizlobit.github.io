@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" c>
+  <meta name="theme-color" c>
+  <meta name="apple-mobile-web-app-capable" c>
+  <meta name="apple-mobile-web-app-status-bar-style" c>
+  <meta name="apple-mobile-web-app-title" c>
+  <title>Не сейчас — меньше сигарет, больше свободы</title>
+  
+  
+  
+  
+</head>
+<style>:root{
+  --bg:#0d111b;--surface:#161c29;--surface2:#1c2433;--text:#f7f8fb;--muted:#99a4b8;
+  --accent:#86efac;--accent2:#4ade80;--warm:#ff8f7f;--danger:#ff6b6b;--line:rgba(255,255,255,.09);
+  --shadow:0 18px 55px rgba(0,0,0,.28);--radius:25px;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:
+ radial-gradient(circle at 15% 0%,rgba(74,222,128,.10),transparent 33%),
+ radial-gradient(circle at 100% 15%,rgba(255,143,127,.09),transparent 30%),var(--bg);
+ color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.app-shell{width:min(760px,100%);margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 16px calc(102px + env(safe-area-inset-bottom))}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:19px 3px 15px;position:sticky;top:0;z-index:20;
+ background:linear-gradient(var(--bg) 70%,transparent)}
+h1,h2,h3,p{margin-top:0} h1{font-size:30px;margin-bottom:0} h2{font-size:23px;margin-bottom:8px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:800;color:var(--accent)}
+.muted{color:var(--muted)}.center{text-align:center}
+.icon-btn{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);width:44px;height:44px;border-radius:16px}
+.page{display:none;animation:pageIn .25s ease}.page.active{display:block}@keyframes pageIn{from{opacity:.2;transform:translateY(8px)}}
+.card,.mini-card{background:linear-gradient(145deg,rgba(29,37,53,.96),rgba(20,26,38,.96));border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--radius)}
+.card{padding:21px;margin-bottom:14px}.hero{overflow:hidden;position:relative}
+.hero-top,.section-head,.level-card,.thanks-card,.modal-head{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.timer{font-size:clamp(38px,10vw,58px);font-weight:850;letter-spacing:-.06em;margin-top:3px}
+.level-pill{background:rgba(134,239,172,.10);border:1px solid rgba(134,239,172,.18);padding:9px 12px;border-radius:16px;text-align:right}
+.level-pill small{display:block;color:var(--muted);margin-top:3px}
+.progress-track,.mini-track{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin:16px 0}
+.progress-track div,.mini-track div{height:100%;width:0;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:99px;transition:width .5s}
+.cigarette-scene{height:105px;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.cigarette{width:178px;height:23px;border-radius:5px;display:flex;filter:drop-shadow(0 9px 12px rgba(0,0,0,.4));transform:rotate(-4deg)}
+.filter{width:46px;background:repeating-linear-gradient(90deg,#ce8e52 0 3px,#dfaa68 3px 6px);border-radius:5px 0 0 5px}
+.paper{flex:1;background:linear-gradient(#fff,#dcdde2)}
+.ember{width:15px;background:radial-gradient(circle at 20% 50%,#fff59d,#ff5722 45%,#34201b 74%);border-radius:0 5px 5px 0;animation:ember 2s infinite}
+@keyframes ember{50%{filter:brightness(1.45)}}
+.smoke{position:absolute;bottom:55px;right:28%;width:32px;height:58px;border-radius:50%;border-left:5px solid rgba(255,255,255,.13);animation:smoke 4s infinite}
+.smoke-b{right:34%;animation-delay:1.8s;scale:.7}@keyframes smoke{to{transform:translate(18px,-45px) scale(1.6);opacity:0}}
+.support-text{text-align:center;color:#d7dce6;font-size:16px}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.primary-btn,.secondary-btn,.ghost-btn,.danger-btn{border:0;border-radius:17px;padding:15px 13px;font-weight:800}
+.primary-btn{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#092012}
+.secondary-btn{background:rgba(134,239,172,.09);border:1px solid rgba(134,239,172,.22);color:var(--accent)}
+.ghost-btn{background:rgba(255,255,255,.055);color:var(--text);border:1px solid var(--line)}
+.danger-btn{background:rgba(255,107,107,.1);color:#ff9c9c;margin-top:10px;width:100%}
+.wide{grid-column:1/-1}.load-badge{font-size:28px;font-weight:850;color:var(--warm)}
+.lungs-layout{display:grid;grid-template-columns:minmax(180px,.85fr) 1.15fr;gap:16px;align-items:center}
+.lungs-svg{width:100%;max-height:260px;overflow:visible}.lung-shape{fill:none;stroke:#ffb5ae;stroke-width:3;filter:none;transition:filter .5s}
+.trachea,.bronchi{fill:none;stroke:#d9969f;stroke-width:10;stroke-linecap:round}.bronchi{stroke-width:6;opacity:.78}
+.smoke-dots circle{fill:#242a32;opacity:.65}.metric-row{display:flex;justify-content:space-between;gap:15px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.metric-row b{color:var(--text)}.metric-row.positive b{color:var(--accent)}
+.lung-copy p{line-height:1.45}.disclaimer,.note{font-size:12px;line-height:1.45;color:var(--muted);margin-bottom:0}
+.thanks-card{justify-content:flex-start}.thanks-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;background:rgba(255,143,127,.12);color:var(--warm);font-size:23px}
+.thanks-card p{margin:4px 0 0;color:#d8deea;line-height:1.4}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.mini-card{padding:16px 12px;box-shadow:none}
+.mini-card span,.mini-card small{display:block;color:var(--muted);font-size:11px}.mini-card b{display:block;font-size:25px;margin:6px 0}
+.chart{height:190px;display:flex;align-items:flex-end;gap:9px;padding-top:20px}.chart-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.chart-bar{width:100%;max-width:45px;min-height:4px;background:linear-gradient(var(--accent),rgba(74,222,128,.25));border-radius:10px 10px 4px 4px;transition:.4s}
+.chart-col small{color:var(--muted);font-size:10px}.chart-col b{font-size:11px}
+.history-item{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}.history-item:last-child{border-bottom:0}
+.level-card{justify-content:flex-start}.level-orb{min-width:82px;height:82px;border-radius:50%;display:grid;place-items:center;font-size:32px;font-weight:900;background:radial-gradient(circle at 35% 30%,#bfffd1,var(--accent2) 40%,#198d46);color:#061b0c;box-shadow:0 0 35px rgba(74,222,128,.25)}
+.level-card p{margin:0;color:var(--muted)}
+.achievement-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.achievement{padding:16px;border-radius:20px;background:var(--surface);border:1px solid var(--line);opacity:.48}
+.achievement.unlocked{opacity:1;background:linear-gradient(145deg,rgba(44,62,67,.95),rgba(21,29,40,.95));border-color:rgba(134,239,172,.2)}
+.achievement .emoji{font-size:29px}.achievement h3{font-size:15px;margin:8px 0 4px}.achievement p{font-size:12px;color:var(--muted);margin:0}
+.quote-card{min-height:300px;display:flex;flex-direction:column;justify-content:center;text-align:center}.quote-mark{font-size:90px;line-height:.4;color:var(--accent);opacity:.4}
+.quote-card p{font-size:19px;line-height:1.55;color:#d9dfeb}.quote-card button{align-self:center}
+.calm-list{list-style:none;padding:0;margin:0}.calm-list li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.calm-list li:last-child{border:0}
+.calm-list li>span{min-width:31px;height:31px;display:grid;place-items:center;border-radius:11px;background:rgba(134,239,172,.12);color:var(--accent);font-weight:800}
+.calm-list p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.4}
+.health-hero{display:flex;gap:18px;align-items:center}.health-hero p{color:#cbd2df;line-height:1.5;margin:0}.health-heart{font-size:72px;color:var(--warm);filter:drop-shadow(0 0 24px rgba(255,143,127,.25));animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.timeline{margin-top:16px}.timeline-item{display:grid;grid-template-columns:25px 1fr;gap:13px;position:relative;padding-bottom:18px}
+.timeline-item:before{content:"";position:absolute;left:11px;top:24px;bottom:0;width:2px;background:var(--line)}.timeline-item:last-child:before{display:none}
+.timeline-dot{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#2a3241;border:2px solid #4b566a;font-size:11px;z-index:1}
+.timeline-item.done .timeline-dot{background:var(--accent2);border-color:var(--accent);color:#072512}.timeline-item.next .timeline-dot{border-color:var(--accent);box-shadow:0 0 16px rgba(134,239,172,.3)}
+.timeline-copy b{display:block}.timeline-copy p{color:var(--muted);font-size:13px;line-height:1.4;margin:4px 0}.timeline-copy small{color:var(--accent)}
+.accordion-item{border-bottom:1px solid var(--line)}.accordion-item:last-child{border:0}.accordion-btn{width:100%;border:0;background:transparent;color:var(--text);display:flex;justify-content:space-between;align-items:center;text-align:left;padding:17px 0;font-weight:800}
+.accordion-btn span:first-child{display:flex;align-items:center;gap:10px}.accordion-panel{display:none;color:#cbd2df;line-height:1.55;font-size:14px;padding:0 0 17px}.accordion-item.open .accordion-panel{display:block}.accordion-item.open .chev{transform:rotate(45deg)}
+.chev{font-size:21px;color:var(--accent);transition:.2s}.source-card p{line-height:1.5}
+.bottom-nav{position:fixed;z-index:40;left:50%;bottom:0;transform:translateX(-50%);width:min(760px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:rgba(13,17,27,.93);backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.nav-btn{border:0;background:transparent;color:#778196;padding:6px 2px;border-radius:13px}.nav-btn span,.nav-btn small{display:block}.nav-btn span{font-size:19px;margin-bottom:3px}.nav-btn small{font-size:9px}.nav-btn.active{color:var(--accent);background:rgba(134,239,172,.07)}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.68);z-index:100;display:grid;place-items:end center;padding:16px}.modal-backdrop[hidden]{display:none}
+.modal{width:min(560px,100%);background:#171e2b;border:1px solid var(--line);border-radius:28px;padding:21px;box-shadow:var(--shadow);max-height:90vh;overflow:auto}
+.modal label{display:block;color:var(--muted);font-size:13px;margin:16px 0}.modal input{width:100%;margin-top:7px;background:#0f1420;border:1px solid var(--line);border-radius:15px;color:var(--text);padding:14px}
+.modal>.primary-btn{width:100%}.breathing{width:160px;height:160px;border-radius:50%;margin:20px auto;display:grid;place-items:center;background:radial-gradient(circle,rgba(134,239,172,.35),rgba(74,222,128,.08));animation:breathe 8s infinite ease-in-out;color:var(--accent);font-weight:850}
+@keyframes breathe{0%,100%{transform:scale(.72)}50%{transform:scale(1)}}
+.toast{position:fixed;left:50%;bottom:105px;transform:translate(-50%,20px);background:#f6f8fb;color:#111827;padding:12px 17px;border-radius:14px;z-index:150;opacity:0;pointer-events:none;transition:.25s;font-weight:750;box-shadow:var(--shadow);max-width:90%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:570px){.lungs-layout{grid-template-columns:1fr}.lungs-svg{max-height:210px}.stats-grid{grid-template-columns:repeat(3,1fr)}.mini-card b{font-size:21px}.action-grid{grid-template-columns:1fr}.wide{grid-column:auto}.achievement-grid{grid-template-columns:1fr 1fr}.card{padding:18px}.health-heart{font-size:55px}}
+@media(max-width:390px){.stats-grid{gap:7px}.mini-card{padding:13px 8px}.mini-card b{font-size:19px}.nav-btn small{font-size:8px}}
+ .reveal{opacity:1!important;transform:none!important}*{animation:none!important} ::-webkit-scrollbar{display:none}</style><body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">Твой спокойный прогресс</div>
+        <h1 id="pageTitle">Сегодня</h1>
+      </div>
+      <button class="icon-btn" id="settingsBtn" aria-label="Настройки">⚙️</button>
+    </header>
+
+    <main>
+      <section class="page active" data-page="today">
+        <article class="hero card">
+          <div class="hero-top">
+            <div>
+              <div class="muted">После последней сигареты</div>
+              <div class="timer" id="mainTimer">00:00:00</div>
+            </div>
+            <div class="level-pill">
+              <span>Уровень <b id="levelValue">1</b></span>
+              <small><span id="xpValue">0</span> очков</small>
+            </div>
+          </div>
+
+          <div class="progress-track" aria-label="Прогресс уровня">
+            <div id="xpBar"></div>
+          </div>
+
+          <div class="cigarette-scene" aria-hidden="true">
+            <div class="smoke smoke-a"></div>
+            <div class="smoke smoke-b"></div>
+            <div class="cigarette">
+              <span class="filter"></span><span class="paper"></span><span class="ember"></span>
+            </div>
+          </div>
+
+          <p class="support-text" id="supportText">Каждая лишняя минута — уже победа.</p>
+
+          <div class="action-grid">
+            <button class="primary-btn" id="smokedBtn">Я покурил</button>
+            <button class="secondary-btn" id="extendBtn">Продержусь ещё 10 минут</button>
+            <button class="ghost-btn wide" id="cravingBtn">Сейчас тянет покурить</button>
+          </div>
+        </article>
+
+        <article class="card lungs-card">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">Нагрузка сегодня</div>
+              <h2>Лёгкие</h2>
+            </div>
+            <div class="load-badge"><span id="lungLoad">0</span>%</div>
+          </div>
+
+          <div class="lungs-layout">
+            <svg class="lungs-svg" viewBox="0 0 300 250" role="img" aria-label="Мотивационная визуализация нагрузки на лёгкие">
+              <defs>
+                <linearGradient id="lungBase" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffaaa2"/>
+                  <stop offset="100%" stop-color="#d86f7e"/>
+                </linearGradient>
+                <filter id="softGlow">
+                  <feGaussianBlur stdDeviation="4" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <filter id="lungDark">
+                  <feColorMatrix id="lungMatrix" type="matrix"
+                    values="1 0 0 0 0
+                            0 1 0 0 0
+                            0 0 1 0 0
+                            0 0 0 1 0"/>
+                </filter>
+              </defs>
+              <path class="trachea" d="M145 25 h10 v65 c0 10 10 15 20 23" />
+              <path class="trachea" d="M150 88 c-8 12-18 20-30 30" />
+              <g id="lungsGraphic" filter="none">
+                <path class="lung-shape" d="M132 92 C108 69 82 76 64 101 C42 131 37 184 54 214 C65 232 95 229 117 211 C133 198 139 173 139 143 L139 110 Z"/>
+                <path class="lung-shape" d="M168 92 C192 69 218 76 236 101 C258 131 263 184 246 214 C235 232 205 229 183 211 C167 198 161 173 161 143 L161 110 Z"/>
+                <path class="bronchi" d="M150 86 C144 109 126 119 101 136 M150 86 C156 109 174 119 199 136 M117 124 L87 159 M183 124 L213 159"/>
+              </g>
+              <g id="smokeDots" class="smoke-dots"></g>
+            </svg>
+
+            <div class="lung-copy">
+              <div class="metric-row"><span>Сегодня</span><b><span id="todayCigs">0</span> сиг.</b></div>
+              <div class="metric-row"><span>Твоя дневная норма</span><b><span id="dailyNorm">20</span> сиг.</b></div>
+              <div class="metric-row positive"><span>Не выкурено относительно нормы</span><b id="avoidedToday">20</b></div>
+              <div class="mini-track"><div id="lungBar"></div></div>

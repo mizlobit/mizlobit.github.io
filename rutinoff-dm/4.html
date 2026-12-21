@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8" />
+<meta name="viewport" c />
+<title>DEMAKOV_AI_AVATAR — цифровые клоны и продакшн контента</title>
+<meta name="description" c />
+<circle cx=%2250%22 cy=%2250%22 r=%2242%22 fill=%22%230af%22/></svg>">
+<style>
+  :root{
+    --bg:#03060a; --bg2:#051019; --card:#0a121a; --muted:#8aa0bb; --text:#eaf2ff;
+    --neon:#66e1ff; --neon2:#22c55e; --accent:#a5f3fc;
+    --rad:20px; --shadow:0 12px 40px rgba(0,0,0,.45);
+    --wrap:1200px; --header-h:64px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 12px)}
+  body{
+    color:var(--text);
+    background:
+      radial-gradient(1200px 700px at 15% -10%, rgba(102,225,255,.10), transparent 55%),
+      radial-gradient(1000px 600px at 110% -10%, rgba(34,197,94,.08), transparent 55%),
+      linear-gradient(180deg, var(--bg), var(--bg2) 50%, var(--bg));
+  }
+  a{color:var(--accent);text-decoration:none}
+  h1,h2{margin:0 0 12px}
+  section{margin:72px 0;scroll-margin-top:calc(var(--header-h) + 12px)}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 18px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(130%) blur(10px);background:rgba(3,6,10,.75);border-bottom:1px solid #142435;height:var(--header-h)}
+  .header-line{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logoTitle{font-weight:900;letter-spacing:.6px;color:#cfe9ff;text-transform:uppercase;white-space:nowrap}
+  .header-actions{display:flex;align-items:center;gap:12px}
+  .burger{display:none;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;border:1px solid #173245;background:#0c1620;color:var(--text);font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+  /* Buttons */
+  .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 18px;border-radius:14px;border:1px solid #173245;background:linear-gradient(90deg,#66e1ff,#22c55e);color:#041018;font-weight:800;letter-spacing:.2px;box-shadow:var(--shadow);cursor:pointer;overflow:hidden;transition:transform .25s ease,filter .25s ease}
+  .btn:hover{transform:translateY(-1px) scale(1.01);filter:saturate(1.1)}
+  .btn.ghost{background:transparent;color:var(--text)}
+  .btn::before{content:"";position:absolute;inset:-40% -20%;background:conic-gradient(from 0deg,#fff3,#0000 30%,#fff2 60%,#0000);transform:translateX(-100%);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .btn:hover::before{transform:translateX(0)}
+  .btn.small{padding:10px 14px;border-radius:12px;font-weight:700}
+
+  /* Hero (full viewport on desktop) */
+  .hero{position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;min-height:85vh;padding:96px 0 48px}
+  .hero > *{position:relative;z-index:2}
+  .hero::before{
+    content:"";position:absolute;inset:0;z-index:0;background:none center/cover no-repeat;
+    filter:brightness(.55) saturate(1.08);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:
+      radial-gradient(80% 60% at 20% 0% , rgba(102,225,255,.22), transparent 60%),
+      radial-gradient(60% 40% at 85% 15%, rgba(34,197,94,.16), transparent 60%),
+      linear-gradient(180deg, rgba(3,6,10,.10), rgba(3,6,10,.65));
+  }
+  h1{font-size:56px;line-height:1.05}
+  .sub{font-size:18px;color:#cfe3ff}
+  .cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+  /* Cards (advantages, pricing) */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:linear-gradient(180deg,#0b131b,#0a1118);border:1px solid #142435;border-radius:var(--rad);padding:18px;box-shadow:var(--shadow)}
+  .card h3{margin-top:0}
+
+  /* Carousel */
+  .media h2{margin-bottom:14px}
+  .carousel{position:relative;background:linear-gradient(180deg,#0b141e,#0a121a);border:1px solid #142435;border-radius:24px;padding:18px}
+  .viewport{overflow:hidden}
+  .track{display:flex;transition:transform .4s cubic-bezier(.2,.7,.2,1);will-change:transform}
+  .slide{flex:0 0 100%;padding:8px}
+  .frame{position:relative;background:#000;border:1px solid #142435;border-radius:18px;padding:10px}
+  .ratio-9-16{aspect-ratio:9/16}
+  .frame video{width:100%;height:100%;display:block;object-fit:contain;background:#000;border-radius:12px}
+  .v-controls{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:10px;flex-wrap:wrap}
+  .v-controls .btn.small{background:#0c1620;border-color:#173245;color:#eaf2ff}
+  .v-controls .btn.small.active{background:linear-gradient(90deg,#66e1ff,#22c55e);color:#041018}
+  .navBtn{position:absolute;top:50%;transform:translateY(-50%);z-index:5;border:1px solid #173245;background:#0c1620;color:#eaf2ff;border-radius:12px;padding:10px 12px;cursor:pointer}
+  .navBtn.prev{left:10px} .navBtn.next{right:10px}
+  .dots{display:flex;gap:8px;justify-content:center;padding:10px 0 0}
+  .dot{width:8px;height:8px;border-radius:999px;background:#2b4258;opacity:.8}
+  .dot.active{background:#62e0ff}
+
+  /* Pricing */
+  .price b{font-size:26px}
+  .old{color:#92a6c2;text-decoration:line-through;font-size:14px}
+
+  /* Training */
+  .training .card ul{margin:0 0 16px}
+  .training .btns{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* Footer + floating CTA */
+  footer{border-top:1px solid #142435;padding:30px 0;color:#8aa0bb;text-align:center}
+  .fab{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;gap:10px;padding:14px 18px;border-radius:999px;background:linear-gradient(90deg,#66e1ff,#22c55e);color:#041018;font-weight:900;border:1px solid #173245;box-shadow:0 12px 30px #0008;animation:breathe 2.8s ease-in-out infinite}
+  @keyframes breathe{0%{transform:translateY(0)}50%{transform:translateY(-1px)}100%{transform:translateY(0)}}
+
+  /* Drawer */
+  .nav-drawer{position:fixed;inset:0;z-index:70;pointer-events:none}
+  .nav-drawer .backdrop{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .25s ease}
+  .nav-drawer .panel{position:absolute;right:0;top:0;height:100%;width:min(84vw,360px);background:linear-gradient(180deg,#0b141e,#0a121a);border-left:1px solid #142435;padding:18px;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.7,.2,1);box-shadow:-10px 0 30px #0007;display:flex;flex-direction:column;gap:10px}
+  .nav-drawer .navlink{display:block;padding:12px 14px;border-radius:12px;border:1px solid #173245;background:#0c1620;color:var(--text)}
+  .nav-drawer .navlink.primary{background:linear-gradient(90deg,#66e1ff,#22c55e);color:#041018;font-weight:900}
+  .nav-drawer.open{pointer-events:auto}
+  .nav-drawer.open .backdrop{opacity:1}
+  .nav-drawer.open .panel{transform:translateX(0)}
+
+  /* Mobile tweaks */
+  @media (max-width:1024px){
+    .hero{min-height:64vh}
+    h1{font-size:clamp(28px,4.6vw,44px)}
+    .cards{grid-template-columns:1fr}
+    .slide{flex-basis:100%}
+  }
+  @media (max-width:768px){
+    header .header-actions{display:none}
+    .burger{display:inline-flex}
+    .hero{padding:80px 0 28px}
+    .sub{font-size:15px}
+    .btn{padding:10px 14px;border-radius:12px}
+    .btn::before{display:none}
+    .fab{right:12px;bottom:12px;padding:12px 14px}
+  }
+  a:focus,button:focus{outline:2px solid #5ae0ff;outline-offset:2px;border-radius:12px}
+</style>
+</head>
+<style> .reveal{opacity:1!important;transform:none!important}*{animation:none!important} ::-webkit-scrollbar{display:none}</style><body>
+
+<header>
+  <div class="wrap header-line">
+    <div class="logoTitle">DEMAKOV_AI_AVATAR</div>
+    <nav class="header-actions">
+      <a class="btn ghost" >Преимущества</a>
+      <a class="btn ghost" >Обучение</a>
+      <a class="btn ghost" >Тарифы</a>
+      <a class="btn"  target="_blank" rel="noopener">Связаться в TG</a>
+    </nav>
+    <button class="burger" aria-c aria-expanded="false" aria-label="Открыть меню">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Меню</span>
+    </button>
+  </div>
+</header>
+
+<!-- Drawer -->
+<div id="navDrawer" class="nav-drawer" aria-hidden="true">
+  <div class="backdrop"></div>
+  <nav class="panel" role="menu">
+    <a class="navlink"  role="menuitem">Преимущества</a>
+    <a class="navlink"  role="menuitem">Обучение</a>
+    <a class="navlink"  role="menuitem">Тарифы</a>
+    <a class="navlink primary"  target="_blank" rel="noopener" role="menuitem">Связаться в Telegram</a>
+  </nav>
+</div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap" style="text-align:center">
+      <h1>Цифровые клоны для быстрого и красивого контента</h1>
+      <p class="sub">Аватар, сценарии, монтаж и сопровождение. Нейтральный голубой неон, 3D-ощущение и чистая типографика.</p>
+      <div class="cta-row">
+        <a class="btn" >Смотреть цены</a>
+        <a class="btn" >Визуал</a>
+        <a class="btn"  target="_blank" rel="noopener">Заказать в Telegram</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Advantages -->
+  <section id="advantages" class="wrap">
+    <h2>Преимущества цифрового клона</h2>
+    <div class="cards">
+      <article class="card"><h3>Экономия времени</h3><p>15–30 роликов за цикл без повторных съёмок. Быстрое обновление текстов и CTA.</p></article>
+      <article class="card"><h3>Стабильный образ</h3><p>Единый голос и визуал — контент ровный и узнаваемый, без «скачков» качества.</p></article>
+      <article class="card"><h3>Снижение бюджета</h3><p>Меньше затрат на локации, реквизит и пересъём. Подписка и аватар окупаются тиражом.</p></article>
+      <article class="card"><h3>Скорость релизов</h3><p>Параллельная генерация и чёткие дедлайны. Публикации выходят по плану.</p></article>
+      <article class="card"><h3>Мультиязычность</h3><p>Озвучка и субтитры под RU/EN/TH и др. Вы легко расширяете охват.</p></article>
+      <article class="card"><h3>Гибкость сценариев</h3><p>A/B-тесты форматов и офферов, отдельные версии под сегменты и площадки.</p></article>
+    </div>
+  </section>
+
+  <!-- Gallery / Carousel -->
+  <section id="gallery" class="wrap media">
+    <h2>Визуал оцифровки</h2>
+    <div class="carousel" data-per-desktop="2" data-per-mobile="1">
+      <button class="navBtn prev" aria-label="Предыдущий">‹</button>
+      <div class="viewport">
+        <div class="track">
+          <!-- slide 1 -->
+          <div class="slide">
+            <div class="frame ratio-9-16">
+              <video playsinline webkit-playsinline muted loop preload="metadata"
+                     
+                     data-></video>
+              <div class="v-controls">
+                <button class="btn small play">Пуск</button>
+                <button class="btn small pause">Пауза</button>
+                <button class="btn small stop">Стоп</button>
+                <button class="btn small mute">Звук</button>
+              </div>
+            </div>
+          </div>
+          <!-- slide 2 -->
+          <div class="slide">
+            <div class="frame ratio-9-16">
