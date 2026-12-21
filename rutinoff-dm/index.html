@@ -10,15 +10,7 @@ section{border-top:1px solid #caced2;padding:20px 0 60px}#filters{display:flex;g
 @media(max-width:760px){main{grid-template-columns:1fr;gap:36px;padding:35px 0 45px}.art{height:460px}.phone{top:16%}nav a:first-child{display:none}nav{font-size:13px}header{padding:18px 0}.brand{font-size:15px}h1{font-size:17vw}.row{grid-template-columns:28px 1fr 24px;gap:8px}.row span{grid-column:2;font-size:14px}.row i{grid-column:3;grid-row:1}.row small{font-size:11px}#filters button{padding:9px 12px}.bar{font-size:18px}.cap{top:18px;left:18px}}
 </style>
 <link rel=stylesheet href="theme.css?v=14"><link rel="stylesheet" href="studio.css?v=20"><style>
-#home{height:auto;min-height:0;padding-bottom:28px}
-#home .lead,#home .base{position:relative;inset:auto;margin:0 4%;padding:0}
-#home .lead{margin-top:clamp(46px,7vw,110px)}
-#home h1{font-size:clamp(44px,5.6vw,90px);margin:16px 0 28px}
-#home .base{align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
-#home .nums a{width:auto;height:auto;flex-direction:row;align-items:center;gap:8px;font-size:23px;padding:10px 13px}
-#home .nums span{font-size:11px}
-#home .briefing p{display:none}
-#clockCost{position:relative;margin:0 4%;padding:24px 30px;border-radius:28px;background:linear-gradient(135deg,#2d3039f7,#191b22fa);box-shadow:inset 1px 1px 2px #ffffff40,0 14px 34px #08040265;color:#fff;font:16px/1.35 Arial}
+#clockCost{margin:38px 0 0;padding:clamp(16px,3vw,32px);border:1px solid var(--hi);border-radius:26px;background:transparent;box-shadow:none;color:inherit;font:16px/1.35 Arial}
 #clockCost .lineCost,#clockCost .ticks,#clockCost .cash{display:flex;justify-content:space-between;align-items:center;gap:12px}
 #clockCost .lineCost{flex-wrap:wrap}
 #clockCost b{font:600 clamp(29px,3vw,46px)/1.1 Arial;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
@@ -39,11 +31,7 @@ section{border-top:1px solid #caced2;padding:20px 0 60px}#filters{display:flex;g
 #clockCost .fine{font-size:13px;color:#c1c3cc;margin-top:10px}
 #clockCost #gross{color:#ffb381;font-size:14px;align-self:end;padding:10px 0}
 @media(max-width:760px){
- #home .lead{margin-top:clamp(158px,24svh,235px)}
- #home .stamp{display:none}
- #home h1{font-size:clamp(32px,9.3vw,49px);margin:0 0 15px}
- #home .portrait{height:clamp(345px,51svh,480px)}
- #clockCost{padding:16px;margin:0 3%;border-radius:22px}
+ #clockCost{padding:16px;margin:28px 0 0;border-radius:22px}
  #clockCost .params{display:grid;grid-template-columns:1fr 1fr;gap:8px}
  #clockCost .params label{min-width:0;font-size:12px}
  #clockCost #gross{grid-column:1/-1;padding:2px 0;font-size:13px}
@@ -53,10 +41,17 @@ section{border-top:1px solid #caced2;padding:20px 0 60px}#filters{display:flex;g
  #clockCost .cash{margin-top:10px;padding-top:12px}
  #clockCost .cash a{width:100%;text-align:center}
  #clockCost .fine{font-size:12px}
- #home .base{display:grid;margin-top:18px}
- #home .nums a{padding:8px;font-size:19px}
- #home .nums span{font-size:10px}
 }
+#clockCost h3{font-size:clamp(23px,3vw,36px);letter-spacing:-.045em;margin:0 0 20px}
+#clockCost :is(.ticks,label,.cash span,.fine){color:inherit}
+#clockCost .fine{opacity:.8}
+#clockCost #gross,#clockCost #savedCash{color:var(--hi)}
+#clockCost .cash{border-color:color-mix(in srgb,currentColor 24%,transparent)}
+#clockCost :is(input[type=number],select){background:transparent;color:inherit;box-shadow:none;border:1px solid currentColor;color-scheme:dark}
+[data-theme=light] #clockCost :is(input[type=number],select){color-scheme:light}
+#clockCost option{background:Canvas;color:CanvasText}
+#clockCost .cash a{background:transparent;border:1px solid var(--hi);color:var(--hi);box-shadow:none;text-align:center}
+#clockCost .cash a:hover{background:#ff894a;color:#21130b}
 </style><noscript>Для работы кнопок откройте сайт в Safari с включённым JavaScript.</noscript><div class=hero id=home>
 <img class=portrait src="assets/portrait.jpg" fetchpriority=high alt="Михаил Демаков в профиль">
 <header><button type="button" class="brand routine" id="powerBrand">Rutin<span class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.3 5.3a9 9 0 1 0 11.4 0"/></svg>FF</span><span class="dm">.DM</span></button><nav><a href="#home">Главная</a><a href="#skills">Услуги</a><a class=navExtra href="#process">Как работаю</a><a class=navExtra href="#work">Примеры</a><a href="https://t.me/demakovmikhail">Написать <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></a><button id=theme aria-label="Включить светлую тему"></button></nav></header><script>
@@ -66,17 +61,9 @@ toggle.onclick=()=>{themeMode(document.documentElement.dataset.theme==='dark'?'l
 
 <div class=lead>
 <div class=stamp>Выключаем рутину. Включаем возможности.</div>
-<h1>Сколько стоит<br><i>рутина?</i></h1><div style="margin-bottom:16px;font-size:15px">Создаю сайты, внедряю CRM и автоматизирую работу с помощью ИИ.</div>
+<h1>Сайты, CRM<br>и решения<br><i>с ИИ</i></h1>
 </div>
 
-<div id="clockCost">
-<div class="lineCost"><label for="timeMonth">Сколько часов в месяц у сотрудника уходит на рутину?</label><b id="timeOut">40 ч</b></div>
-<input id="timeMonth" type="range" min="0" max="160" step="1" value="40" style="--fillTime:25%">
-<div class="ticks" aria-hidden="true"><span>0</span><span>40</span><span>80</span><span>120</span><span>160 ч</span></div>
-<div class="params"><label>Цена часа, ₽<input id="hourRate" type="number" inputmode="numeric" min="0" max="1000000" value="600"></label><label>Сокращение, %<select id="reduction"><option>25%</option><option selected>50%</option><option>75%</option></select></label><div id="gross"></div></div>
-<div class="cash"><div aria-live="polite"><span id="timeSaved"></span><b id="savedCash"></b></div><a id="discussCost" href="https://t.me/demakovmikhail">Обсудить автоматизацию ↗︎</a></div>
-<div class="fine">Пример расчёта по вашим настройкам. Это стоимость высвобождённого времени без учёта затрат на внедрение. При фиксированном окладе расходы на зарплату могут остаться прежними.</div>
-</div>
 <div class=base>
 <div class=nums><a href="#skills">06<span>Направлений</span></a><a href="#work" onclick="filter(0);unfold()">26<span>Примеров работ</span></a></div>
 <div class=briefing><p>Сделаю сайт, где удобно заказать, и систему, где видно каждую заявку — от первого сообщения до оплаты.</p><div><a href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Узнать стоимость <em>↗</em></a><a href="#skills">Услуги и сроки <em>↓</em></a></div></div>
@@ -117,6 +104,14 @@ toggle.onclick=()=>{themeMode(document.documentElement.dataset.theme==='dark'?'l
 <article><div class="offerHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V19H3Z M10 9L15 12L10 15Z"/></svg><small>3–10 рабочих дней</small></div><div class="category">Аватары и видео</div><h3>Новая акция без повторной съёмки</h3><p>Соберу ролик с цифровым ведущим или анимацией. В следующем выпуске можно поменять цены и текст, сохранив фирменный стиль.</p><a class=quote href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%B8%D0%BB%D0%B8%20%D1%86%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%B0%D0%B2%D0%B0%D1%82%D0%B0%D1%80%D0%B0.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Оценить ролик ↗︎</a><button onclick="show(13)">Посмотреть AI Avatar ↗</button></article>
 </div>
 <a class=more href="#work" onclick="filter(6)">Пример технической документации ↓</a> <button class=more onclick="show(15)">Обучение работе с ИИ ↗</button>
+<div id="clockCost"><h3>Сколько стоит рутина?</h3>
+<div class="lineCost"><label for="timeMonth">Сколько часов в месяц у сотрудника уходит на рутину?</label><b id="timeOut">40 ч</b></div>
+<input id="timeMonth" type="range" min="0" max="160" step="1" value="40" style="--fillTime:25%">
+<div class="ticks" aria-hidden="true"><span>0</span><span>40</span><span>80</span><span>120</span><span>160 ч</span></div>
+<div class="params"><label>Цена часа, ₽<input id="hourRate" type="number" inputmode="numeric" min="0" max="1000000" value="600"></label><label>Сокращение, %<select id="reduction"><option>25%</option><option selected>50%</option><option>75%</option></select></label><div id="gross"></div></div>
+<div class="cash"><div aria-live="polite"><span id="timeSaved"></span><b id="savedCash"></b></div><a id="discussCost" href="https://t.me/demakovmikhail">Обсудить автоматизацию ↗︎</a></div>
+<div class="fine">Пример расчёта по вашим настройкам. Это стоимость высвобождённого времени без учёта затрат на внедрение. При фиксированном окладе расходы на зарплату могут остаться прежними.</div>
+</div>
 </section>
 <section id=work><h2>Примеры <i>работ</i> <sup id=count></sup></h2><div id=filters></div><div id=list></div><button id=allCases class=more onclick="unfold()">Показать все примеры ↓</button></section>
 <section id=effort><div class=label>Оцените свою задачу</div><h2>Сколько времени<br><i>уходит на повторы?</i></h2>
