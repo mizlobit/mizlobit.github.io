@@ -9,7 +9,55 @@ let saved;try{saved=localStorage.getItem('md-choice-v2')}catch{}themeMode(saved=
 section{border-top:1px solid #caced2;padding:20px 0 60px}#filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 25px}#filters button{border:1px solid #c9cbd0;border-radius:32px;padding:10px 16px;font-size:14px}.row{width:100%;border-top:1px solid #d3d5da;text-align:left;padding:24px 0;display:grid;grid-template-columns:40px 1.2fr 1fr auto}.row b{font-size:clamp(21px,2vw,34px);letter-spacing:-.04em;font-weight:500}.row:hover,nav a:hover{color:#2448ed}.row small,.row span{color:#646976}.row i{font:24px Arial}dialog{border:none;border-radius:24px;width:min(560px,93%);padding:32px;background:#fafaf7}dialog::backdrop{background:#11172c99}dialog h2{font-size:38px}dialog button{font-size:26px}footer{border-top:1px solid #ccc}sup{font:16px monospace;letter-spacing:0;color:#2448ed}
 @media(max-width:760px){main{grid-template-columns:1fr;gap:36px;padding:35px 0 45px}.art{height:460px}.phone{top:16%}nav a:first-child{display:none}nav{font-size:13px}header{padding:18px 0}.brand{font-size:15px}h1{font-size:17vw}.row{grid-template-columns:28px 1fr 24px;gap:8px}.row span{grid-column:2;font-size:14px}.row i{grid-column:3;grid-row:1}.row small{font-size:11px}#filters button{padding:9px 12px}.bar{font-size:18px}.cap{top:18px;left:18px}}
 </style>
-<link rel=stylesheet href="theme.css?v=14"><link rel="stylesheet" href="studio.css?v=20"><noscript>Для работы кнопок откройте сайт в Safari с включённым JavaScript.</noscript><div class=hero id=home>
+<link rel=stylesheet href="theme.css?v=14"><link rel="stylesheet" href="studio.css?v=20"><style>
+#home{height:auto;min-height:0;padding-bottom:28px}
+#home .lead,#home .base{position:relative;inset:auto;margin:0 4%;padding:0}
+#home .lead{margin-top:clamp(46px,7vw,110px)}
+#home h1{font-size:clamp(44px,5.6vw,90px);margin:16px 0 28px}
+#home .base{align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+#home .nums a{width:auto;height:auto;flex-direction:row;align-items:center;gap:8px;font-size:23px;padding:10px 13px}
+#home .nums span{font-size:11px}
+#home .briefing p{display:none}
+#clockCost{position:relative;margin:0 4%;padding:24px 30px;border-radius:28px;background:linear-gradient(135deg,#2d3039f7,#191b22fa);box-shadow:inset 1px 1px 2px #ffffff40,0 14px 34px #08040265;color:#fff;font:16px/1.35 Arial}
+#clockCost .lineCost,#clockCost .ticks,#clockCost .cash{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#clockCost .lineCost{flex-wrap:wrap}
+#clockCost b{font:600 clamp(29px,3vw,46px)/1.1 Arial;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+#clockCost #savedCash{color:#ff9961}
+#clockCost .ticks{color:#c3c5ce;font:12px monospace;margin-bottom:16px}
+#clockCost input[type=range]{appearance:none;-webkit-appearance:none;display:block;margin:2px 0 0;width:100%;height:48px;background:transparent;cursor:pointer;accent-color:#ff7b43}
+#clockCost input::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ff632f,#ffae67 var(--fillTime),#14151c var(--fillTime));border-radius:15px;height:16px;box-shadow:inset 1px 3px 5px #0007,0 1px 1px #fff2}
+#clockCost input::-webkit-slider-thumb{-webkit-appearance:none;width:32px;height:32px;margin-top:-8px;border-radius:50%;background:#fff4e7;border:6px solid #ff8144;box-shadow:0 3px 10px #0009}
+#clockCost input::-moz-range-track{background:linear-gradient(90deg,#ff632f,#ffae67 var(--fillTime),#14151c var(--fillTime));height:16px;border-radius:16px}
+#clockCost input::-moz-range-thumb{width:22px;height:22px;border:5px solid #ff8144;background:white;border-radius:50%}
+#clockCost .params{display:flex;gap:20px;flex-wrap:wrap}
+#clockCost label,#clockCost .cash span{color:#dedfe4;font-size:14px}
+#clockCost .params label{display:grid;gap:6px}
+#clockCost :is(input[type=number],select){color:white;background:#1a1b21;box-shadow:inset 2px 3px 6px #08090c;border:1px solid #43454d;border-radius:12px;padding:10px 12px;font:600 16px Arial;width:100%;min-width:0;color-scheme:dark}
+#clockCost .cash{border-top:1px solid #ffffff24;margin-top:18px;padding-top:16px;flex-wrap:wrap}
+#clockCost .cash span{display:block;margin-bottom:4px}
+#clockCost .cash a,#applyHours:not([hidden]){display:inline-block;border-radius:30px;background:linear-gradient(130deg,#ffa16d,#ff7339);color:#231306;font:bold 15px Arial;padding:15px 21px}
+#clockCost .fine{font-size:13px;color:#c1c3cc;margin-top:10px}
+#clockCost #gross{color:#ffb381;font-size:14px;align-self:end;padding:10px 0}
+@media(max-width:760px){
+ #home .lead{margin-top:clamp(158px,24svh,235px)}
+ #home .stamp{display:none}
+ #home h1{font-size:clamp(32px,9.3vw,49px);margin:0 0 15px}
+ #home .portrait{height:clamp(345px,51svh,480px)}
+ #clockCost{padding:16px;margin:0 3%;border-radius:22px}
+ #clockCost .params{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #clockCost .params label{min-width:0;font-size:12px}
+ #clockCost #gross{grid-column:1/-1;padding:2px 0;font-size:13px}
+ #clockCost .lineCost{flex-wrap:nowrap}
+ #clockCost .lineCost b{white-space:nowrap}
+ #clockCost .ticks{margin-bottom:12px}
+ #clockCost .cash{margin-top:10px;padding-top:12px}
+ #clockCost .cash a{width:100%;text-align:center}
+ #clockCost .fine{font-size:12px}
+ #home .base{display:grid;margin-top:18px}
+ #home .nums a{padding:8px;font-size:19px}
+ #home .nums span{font-size:10px}
+}
+</style><noscript>Для работы кнопок откройте сайт в Safari с включённым JavaScript.</noscript><div class=hero id=home>
 <img class=portrait src="assets/portrait.jpg" fetchpriority=high alt="Михаил Демаков в профиль">
 <header><button type="button" class="brand routine" id="powerBrand">Rutin<span class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.3 5.3a9 9 0 1 0 11.4 0"/></svg>FF</span><span class="dm">.DM</span></button><nav><a href="#home">Главная</a><a href="#skills">Услуги</a><a class=navExtra href="#process">Как работаю</a><a class=navExtra href="#work">Примеры</a><a href="https://t.me/demakovmikhail">Написать <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></a><button id=theme aria-label="Включить светлую тему"></button></nav></header><script>
 const toggle=document.querySelector('#theme')
@@ -18,9 +66,17 @@ toggle.onclick=()=>{themeMode(document.documentElement.dataset.theme==='dark'?'l
 
 <div class=lead>
 <div class=stamp>Выключаем рутину. Включаем возможности.</div>
-<h1>Сайты, CRM<br>и решения<br><i>с ИИ</i></h1>
+<h1>Сколько стоит<br><i>рутина?</i></h1><div style="margin-bottom:16px;font-size:15px">Создаю сайты, внедряю CRM и автоматизирую работу с помощью ИИ.</div>
 </div>
 
+<div id="clockCost">
+<div class="lineCost"><label for="timeMonth">Сколько часов в месяц у сотрудника уходит на рутину?</label><b id="timeOut">40 ч</b></div>
+<input id="timeMonth" type="range" min="0" max="160" step="1" value="40" style="--fillTime:25%">
+<div class="ticks" aria-hidden="true"><span>0</span><span>40</span><span>80</span><span>120</span><span>160 ч</span></div>
+<div class="params"><label>Цена часа, ₽<input id="hourRate" type="number" inputmode="numeric" min="0" max="1000000" value="600"></label><label>Сокращение, %<select id="reduction"><option>25%</option><option selected>50%</option><option>75%</option></select></label><div id="gross"></div></div>
+<div class="cash"><div aria-live="polite"><span id="timeSaved"></span><b id="savedCash"></b></div><a id="discussCost" href="https://t.me/demakovmikhail">Обсудить автоматизацию ↗︎</a></div>
+<div class="fine">Пример расчёта по вашим настройкам. Это стоимость высвобождённого времени без учёта затрат на внедрение. При фиксированном окладе расходы на зарплату могут остаться прежними.</div>
+</div>
 <div class=base>
 <div class=nums><a href="#skills">06<span>Направлений</span></a><a href="#work" onclick="filter(0);unfold()">26<span>Примеров работ</span></a></div>
 <div class=briefing><p>Сделаю сайт, где удобно заказать, и систему, где видно каждую заявку — от первого сообщения до оплаты.</p><div><a href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Узнать стоимость <em>↗</em></a><a href="#skills">Услуги и сроки <em>↓</em></a></div></div>
@@ -68,7 +124,7 @@ toggle.onclick=()=>{themeMode(document.documentElement.dataset.theme==='dark'?'l
 <label>Повторов в день <output for=numberOps>12</output><input id=numberOps type=range min=1 max=100 value=12></label>
 <label>Минут на один повтор <output for=minutesOp>5</output><input id=minutesOp type=range min=1 max=60 value=5></label>
 <label>Рабочих дней в месяц <output for=daysOp>20</output><input id=daysOp type=range min=1 max=31 value=20></label></div>
-<div class=totalBox><small>Время на задачу за месяц</small><b id=hoursOp aria-live=polite>20 ч</b><p>Это текущие затраты времени. Сколько из них можно вернуть, проверим на примере вашей работы.</p><a class=cta id=estimate>Обсудить расчёт ↗</a></div></div></section>
+<div class=totalBox><small>Время на задачу за месяц</small><b id=hoursOp aria-live=polite>20 ч</b><p>Это текущие затраты времени. Сколько из них можно вернуть, проверим на примере вашей работы.</p><button id="applyHours" hidden>Рассчитать в рублях ↑</button> <a class=cta id=estimate>Обсудить расчёт ↗</a></div></div></section>
 <section id=process><div class=label>От первого сообщения до запуска</div><h2>Как я <i>работаю</i></h2>
 <div class=steps><div><small>01 / Разбор</small><p>Покажите, как вы сейчас решаете задачу. Достаточно описания или одного обезличенного примера.</p></div><div><small>02 / Оценка</small><p>Разделю обязательные функции и то, что можно отложить. Вы увидите, за что платите уже в первой версии.</p></div><div><small>03 / Прототип</small><p>Покажу основной сценарий на тестовых данных. Вы проверите его и дадите обратную связь до финальной сборки.</p></div><div><small>04 / Передача</small><p>Пройдём согласованные проверки вместе. Передам результат и объясню, как им пользоваться.</p></div></div>
 <h3>Условия работы и гарантии</h3><details><summary>Нужно ли готовить техническое задание?</summary><p>Для начала достаточно описать один рабочий день или прислать пример без имён клиентов и личных данных. Я уточню детали, предложу состав первой версии и объясню, от чего зависит цена.</p></details>
@@ -251,4 +307,32 @@ function calculateEffort(){
 effortFields.forEach(field=>field.addEventListener('input',calculateEffort))
 calculateEffort()
 
+;(()=>{
+const by=id=>document.getElementById(id)
+const slider=by('timeMonth'),rate=by('hourRate'),pct=by('reduction'),link=by('discussCost')
+const fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2})
+function refreshCost(){
+ const h=Math.round(Number(slider.value)*100)/100,r=Number(rate.value),fraction=parseInt(pct.value,10),saved=h*fraction/100
+ const valid=rate.value!==''&&rate.validity.valid
+ slider.style.setProperty('--fillTime',h/160*100+'%')
+ slider.setAttribute('aria-valuetext',fmt(h)+' ч в месяц')
+ by('timeOut').textContent=fmt(h)+' ч'
+ by('gross').textContent=valid?'Ручная работа — '+fmt(Math.round(h*r))+' ₽/мес.':'Укажите цену часа от 0 до 1 000 000 ₽'
+ by('timeSaved').textContent='Можно освободить '+fmt(saved)+' ч в месяц · эквивалент'
+ by('savedCash').textContent=valid?fmt(Math.round(saved*r))+' ₽':'—'
+ link.href='https://t.me/demakovmikhail'+'?text='+encodeURIComponent('Михаил, здравствуйте! Сотрудник тратит на рутину '+h+' ч в месяц. '+(valid?'Стоимость часа — '+r+' ₽. ':'')+'Можно ли сократить это время на '+fraction+'% и сколько будет стоить внедрение?')
+}
+for(const el of [slider,rate,pct])el.addEventListener('input',refreshCost)
+pct.addEventListener('change',refreshCost)
+refreshCost()
+const apply=by('applyHours')
+function setHours(){
+ const hours=Number(by('numberOps').value)*Number(by('minutesOp').value)*Number(by('daysOp').value)/60
+ apply.hidden=hours>160
+ apply.textContent='В расчёт выше · '+fmt(hours)+' ч ↑'
+ apply.onclick=()=>{slider.step='any';slider.value=String(hours);refreshCost();by('clockCost').scrollIntoView({block:'center'})}
+}
+effortFields.forEach(el=>el.addEventListener('input',setHours))
+setHours()
+})()
 </script></html>
