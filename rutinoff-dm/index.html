@@ -52,6 +52,10 @@ section{border-top:1px solid #caced2;padding:20px 0 60px}#filters{display:flex;g
 #clockCost option{background:Canvas;color:CanvasText}
 #clockCost .cash a{background:transparent;border:1px solid var(--hi);color:var(--hi);box-shadow:none;text-align:center}
 #clockCost .cash a:hover{background:#ff894a;color:#21130b}
+#tasks .costIntro{grid-column:1/-1;grid-row:3;min-width:0;width:100%}
+#tasks #clockCost{--hi:#ff9255;color:#fff7f1;scroll-margin-top:20px;margin:14px 0 26px}
+#tasks #clockCost :is(input[type=number],select){color-scheme:dark}
+#tasks .costIntro>p{margin:0 0 24px;max-width:64ch}
 </style><noscript>Для работы кнопок откройте сайт в Safari с включённым JavaScript.</noscript><div class=hero id=home>
 <img class=portrait src="assets/portrait.jpg" fetchpriority=high alt="Михаил Демаков в профиль">
 <header><button type="button" class="brand routine" id="powerBrand">Rutin<span class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.3 5.3a9 9 0 1 0 11.4 0"/></svg>FF</span><span class="dm">.DM</span></button><nav><a href="#home">Главная</a><a href="#skills">Услуги</a><a class=navExtra href="#process">Как работаю</a><a class=navExtra href="#work">Примеры</a><a href="https://t.me/demakovmikhail">Написать <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></a><button id=theme aria-label="Включить светлую тему"></button></nav></header><script>
@@ -72,8 +76,16 @@ toggle.onclick=()=>{themeMode(document.documentElement.dataset.theme==='dark'?'l
 <main><div class="pitch" id="tasks">
 <div class=label>Михаил Демаков · разработчик</div>
 <h2>Сколько времени<br>ваш бизнес <i>тратит впустую?</i></h2>
+<div class="costIntro"><div id="clockCost">
+<div class="lineCost"><label for="timeMonth">Передвиньте шкалу — сколько часов в месяц уходит на рутину?</label><b id="timeOut">40 ч</b></div>
+<input id="timeMonth" type="range" min="0" max="160" step="1" value="40" style="--fillTime:25%">
+<div class="ticks" aria-hidden="true"><span>0</span><span>40</span><span>80</span><span>120</span><span>160 ч</span></div>
+<div class="params"><label>Цена часа, ₽<input id="hourRate" type="number" inputmode="numeric" min="0" max="1000000" value="600"></label><label>Сокращение, %<select id="reduction"><option>25%</option><option selected>50%</option><option>75%</option></select></label><div id="gross"></div></div>
+<div class="cash"><div aria-live="polite"><span id="timeSaved"></span><b id="savedCash"></b></div><a id="discussCost" href="https://t.me/demakovmikhail">Обсудить автоматизацию ↗︎</a></div>
+<div class="fine">Пример расчёта по вашим настройкам. Это стоимость высвобождённого времени без учёта затрат на внедрение. При фиксированном окладе расходы на зарплату могут остаться прежними.</div>
+</div>
 <p>Выберите, на что уходит время команды. Покажу, что можно автоматизировать и как это выглядит в работе.</p>
-<div class="demoBar scenarios">
+</div><div class="demoBar scenarios">
 <div class="flow" role="group" aria-label="Выберите задачу"><button>Заявки</button><button>Продажи</button><button>Документы</button><button>ИИ</button></div>
 <div class="scenarioBody" aria-live="polite"><h3></h3><p></p><div class="outcome"><strong>Результат</strong><span></span></div></div>
 <button id="caseLink"></button></div>
@@ -104,14 +116,6 @@ toggle.onclick=()=>{themeMode(document.documentElement.dataset.theme==='dark'?'l
 <article><div class="offerHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V19H3Z M10 9L15 12L10 15Z"/></svg><small>3–10 рабочих дней</small></div><div class="category">Аватары и видео</div><h3>Новая акция без повторной съёмки</h3><p>Соберу ролик с цифровым ведущим или анимацией. В следующем выпуске можно поменять цены и текст, сохранив фирменный стиль.</p><a class=quote href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%B8%D0%BB%D0%B8%20%D1%86%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%B0%D0%B2%D0%B0%D1%82%D0%B0%D1%80%D0%B0.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Оценить ролик ↗︎</a><button onclick="show(13)">Посмотреть AI Avatar ↗</button></article>
 </div>
 <a class=more href="#work" onclick="filter(6)">Пример технической документации ↓</a> <button class=more onclick="show(15)">Обучение работе с ИИ ↗</button>
-<div id="clockCost"><h3>Сколько стоит рутина?</h3>
-<div class="lineCost"><label for="timeMonth">Сколько часов в месяц у сотрудника уходит на рутину?</label><b id="timeOut">40 ч</b></div>
-<input id="timeMonth" type="range" min="0" max="160" step="1" value="40" style="--fillTime:25%">
-<div class="ticks" aria-hidden="true"><span>0</span><span>40</span><span>80</span><span>120</span><span>160 ч</span></div>
-<div class="params"><label>Цена часа, ₽<input id="hourRate" type="number" inputmode="numeric" min="0" max="1000000" value="600"></label><label>Сокращение, %<select id="reduction"><option>25%</option><option selected>50%</option><option>75%</option></select></label><div id="gross"></div></div>
-<div class="cash"><div aria-live="polite"><span id="timeSaved"></span><b id="savedCash"></b></div><a id="discussCost" href="https://t.me/demakovmikhail">Обсудить автоматизацию ↗︎</a></div>
-<div class="fine">Пример расчёта по вашим настройкам. Это стоимость высвобождённого времени без учёта затрат на внедрение. При фиксированном окладе расходы на зарплату могут остаться прежними.</div>
-</div>
 </section>
 <section id=work><h2>Примеры <i>работ</i> <sup id=count></sup></h2><div id=filters></div><div id=list></div><button id=allCases class=more onclick="unfold()">Показать все примеры ↓</button></section>
 <section id=effort><div class=label>Оцените свою задачу</div><h2>Сколько времени<br><i>уходит на повторы?</i></h2>
