@@ -56,6 +56,35 @@ section{border-top:1px solid #caced2;padding:20px 0 60px}#filters{display:flex;g
 #tasks #clockCost{--hi:#ff9255;color:#fff7f1;scroll-margin-top:20px;margin:14px 0 26px}
 #tasks #clockCost :is(input[type=number],select){color-scheme:dark}
 #tasks .costIntro>p{margin:0 0 24px;max-width:64ch}
+@media(max-width:760px){
+ #home{--gutter:clamp(16px,5vw,30px);padding-bottom:32px}
+ #home header{padding:14px var(--gutter);align-items:center;justify-content:space-between;gap:6px}
+ #home header nav{position:static;transform:none;padding:0;flex:none;gap:6px}
+ #home .lead{margin-inline:var(--gutter)}
+ #home .stamp{margin-bottom:18px;line-height:1.4}
+ #home h1{line-height:1.01;letter-spacing:-.065em}
+ #home .base{margin:16px var(--gutter) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+ #home .briefing{display:contents}
+ #home .briefing>p{grid-row:1;margin:0;color:#fff1e7;font-size:clamp(15px,4vw,17px);line-height:1.48;max-width:39ch;text-wrap:pretty}
+ #home .nums{grid-row:2;margin:clamp(32px,5svh,44px) 0 18px;gap:10px;flex-wrap:wrap}
+ #home .nums a{min-height:44px}
+ #home .briefing>div{grid-row:3;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+ #home .briefing a{font-size:13px;min-height:44px;gap:6px;padding:6px 6px 6px 12px}
+ #home .briefing em{font:16px Arial;width:24px;height:24px}
+ #home .briefing a:first-child em{font-size:0}
+ #home .briefing a:first-child em::after{content:"↗︎";font:16px Arial}
+}
+@media(max-width:389px){
+ #home .briefing a{font-size:12px;padding-left:8px;gap:4px}
+ #home .briefing>div{gap:4px}
+ #home .nums a{font-size:20px;padding:8px}
+}
+@media(max-width:350px){
+ #home header .routine{font-size:16px}
+ #home header nav a[href^=https]{padding-inline:7px;gap:4px}
+ #home .briefing>div{display:grid;grid-template-columns:1fr}
+ #home .briefing a{justify-content:center;font-size:14px}
+}
 </style><noscript>Для работы кнопок откройте сайт в Safari с включённым JavaScript.</noscript><div class=hero id=home>
 <img class=portrait src="assets/portrait.jpg" fetchpriority=high alt="Михаил Демаков в профиль">
 <header><button type="button" class="brand routine" id="powerBrand">Rutin<span class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.3 5.3a9 9 0 1 0 11.4 0"/></svg>FF</span><span class="dm">.DM</span></button><nav><a href="#home">Главная</a><a href="#skills">Услуги</a><a class=navExtra href="#process">Как работаю</a><a class=navExtra href="#work">Примеры</a><a href="https://t.me/demakovmikhail">Написать <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></a><button id=theme aria-label="Включить светлую тему"></button></nav></header><script>
