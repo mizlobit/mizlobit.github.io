@@ -226,6 +226,81 @@ html[data-theme=light] body dialog#leadBox{
 #leadBox :is(#leadClose,#leadTg,#leadCopy,#leadMail){transition:transform .14s,box-shadow .14s}
 body #leadBox :is(#leadClose,#leadTg,#leadCopy):active{transform:translateY(2px);box-shadow:var(--lb-in)}
 body #leadBox #leadMail:active{transform:translateY(2px);box-shadow:inset 2px 4px 8px #90310c88,0 0 0 4px var(--lb-well)}
+
+/* Soft surfaces and controls */
+:root{
+ --soft-face:linear-gradient(145deg,#f8f2eb,#eee6dd);
+ --soft-well:#ede5db;--soft-ink:#30251e;--soft-hot:#9e3a10;
+ --soft-top:#fffdf9;--soft-low:#af9d8b80;--soft-line:#ffffffa8
+}
+html[data-theme=dark]{
+ --soft-face:linear-gradient(145deg,#292d36,#21242d);
+ --soft-well:#1d2028;--soft-ink:#fff8f3;--soft-hot:#ffab7c;
+ --soft-top:#383c47;--soft-low:#080910a6;--soft-line:#ffffff13
+}
+:root{
+ --soft-card:inset 1px 1px 2px var(--soft-line),9px 13px 23px -5px var(--soft-low),-6px -6px 15px -4px var(--soft-top);
+ --soft-key:inset 1px 1px 1px var(--soft-line),4px 6px 10px -1px var(--soft-low),-3px -3px 8px -1px var(--soft-top);
+ --soft-in:inset 3px 4px 8px var(--soft-low),inset -3px -3px 7px var(--soft-top),0 1px 1px var(--soft-line);
+ --soft-orange:linear-gradient(130deg,#ffa36a,#ff783f);
+ --soft-lit:inset 1px 2px 4px #ffd6a978,inset -1px -3px 5px #b2371538,0 0 0 4px var(--soft-well),4px 7px 12px var(--soft-low),-3px -3px 9px var(--soft-top);
+ --soft-down:inset 2px 4px 8px #86280780,inset -2px -2px 5px #ffbc86,0 0 0 4px var(--soft-well)
+}
+
+html[data-theme] body :is(#tasks .scenarios,#showcase,#skills .offers article,#work #list .row,#process details,#process .steps>div,.contact .contact-panel,#detail .demoBar){
+ background:var(--soft-face);box-shadow:var(--soft-card);border:0;border-radius:clamp(22px,3vw,34px);color:var(--soft-ink)
+}
+html[data-theme] body dialog:is(#detail,#zoom,#leadBox){
+ background:var(--soft-face)!important;color:var(--soft-ink);box-shadow:inset 1px 1px 2px var(--soft-line),0 20px 55px #08060955
+}
+html[data-theme] body main #tasks #clockCost{
+ background:transparent;box-shadow:inset 1px 1px 1px var(--soft-line),5px 9px 18px -7px var(--soft-low);border-radius:26px
+}
+html[data-theme] body main #tasks #clockCost :is(input[type=number],select),
+html[data-theme] body :is(#chooser select,#chooser input,#leadBox select,#leadBox textarea,#tasks .outcome,#detail .readout),
+html[data-theme] body main #showcase .caption{
+ background:var(--soft-well);color:var(--soft-ink);box-shadow:var(--soft-in);border-color:transparent
+}
+html[data-theme] body :is(#chooser,#byOps) summary{padding:13px 16px;border-radius:22px;background:var(--soft-face);box-shadow:var(--soft-key);color:var(--soft-hot);margin:10px 0}
+html[data-theme] body :is(#chooser,#byOps)[open] summary{box-shadow:var(--soft-in)}
+html[data-theme] body :is(#caseLink,#matchTask,#allCases,#skills .more,#skills article button,#detail .actions button,#detail .askCase,.guides a){
+ box-sizing:border-box;max-width:100%;padding:13px 17px;min-height:44px;border:none;border-radius:24px;text-decoration:none;text-align:center;line-height:1.3;white-space:normal;overflow-wrap:anywhere
+}
+body #skills .guides{gap:16px}
+body #skills .guides a{display:inline-flex;align-items:center;justify-content:center}
+body #detail .askCase{display:block;margin:18px 0}
+body #detail .actions{display:flex;flex-wrap:wrap;gap:14px}
+body #detail .actions button{flex:1 1 145px}
+html[data-theme] body main #tasks .flow button:not([aria-pressed=true]),
+html[data-theme] body main #showcase :is(.round,.caption i,.dial b),
+html[data-theme] body :is(#leadClose,#leadTg,#leadCopy,#caseLink,#matchTask,#allCases,#skills .more,#skills article button,#work #filters button,#list .row i,#detail .actions button,#detail .flex button,#zoom .flex button,#detail #converter .flow button,#replay span,.guides a),html[data-theme] body #process summary:after{
+ background:var(--soft-face);color:var(--soft-hot);box-shadow:var(--soft-key);border-color:transparent
+}
+html[data-theme] body main #tasks .flow button:not([aria-pressed=true]){color:var(--soft-ink)}
+html[data-theme] body :is(#consult,#quick,#leadMail,#applyHours,.contact .cta,#skills .offers .quote,#detail .askCase),
+html[data-theme] body main #tasks #clockCost #discussCost{
+ background:var(--soft-orange);box-shadow:var(--soft-lit);color:#251407;border-color:transparent;text-decoration:none
+}
+html[data-theme] body :is(#work #filters button.active,#tasks .flow button[aria-pressed=true],#detail #converter .flow button[aria-pressed=true]),html[data-theme] body #process details[open] summary:after{
+ background:var(--soft-orange);box-shadow:var(--soft-down);color:#251407
+}
+#home :is(.nums a,.briefing a,#theme,nav a[href^="https"]){box-shadow:inset 1px 1px 1px #ffffff29,4px 6px 12px #12070250;border-radius:24px}
+#home nav a[href^="https"]{background:transparent;border:2px solid #ff8847}
+#home .briefing a:last-child{background:#ffffff0d}
+body .names button{padding:10px 14px;min-height:44px;border-radius:24px;box-shadow:var(--soft-key);background:var(--soft-face)}
+body .names{gap:16px;overflow-x:auto;padding-inline:8px;scrollbar-width:none}
+html[data-theme] body :is(button:not(.brand,.screen),.cta,.quote,.guides a,summary,#leadMail,#leadTg,#discussCost,#quick,.briefing a,.nums a){transition:box-shadow .16s,transform .16s,background-color .16s}
+html[data-theme] body :is(#home,#tasks,#work,#skills,#detail,#leadBox,#showcase,#zoom,.names,.contact) :is(button:not(.brand,.screen),.cta,.quote,.guides a,#leadMail,#leadTg,#discussCost,.briefing a,.nums a,.askCase):active,body #quick:active{
+ transform:translateY(2px);box-shadow:var(--soft-in)!important
+}
+html[data-theme] body :is(#consult,#quick,#leadMail,#applyHours,#discussCost,.contact .cta,#skills .offers .quote,#detail .askCase,.flow button[aria-pressed=true]):active{box-shadow:var(--soft-down)!important}
+html[data-theme] body #home :is(#theme,.nums a,.briefing a,nav a):active{box-shadow:inset 2px 4px 8px #18080260!important}
+body :is(select,textarea,input[type=number]):focus-visible{outline:2px solid #e97638;outline-offset:3px}
+@media(max-width:480px){body #skills .guides a{width:100%}body #tasks #caseLink{font-size:14px}body #quick{max-width:90vw}}
+
+html[data-theme] body #tasks #clockCost #discussCost:active,html[data-theme] body #leadBox #leadMail:active{box-shadow:var(--soft-down)!important}
+#home .briefing a:last-child{padding-right:6px}
+body .names button{flex-shrink:0}
 </style><noscript>Для работы кнопок откройте сайт в Safari с включённым JavaScript.</noscript><div class=hero id=home>
 <div class="portrait"><img src="assets/portrait.jpg" fetchpriority=high alt="Михаил Демаков в профиль"><span id="eyeBand" aria-hidden="true"></span></div>
 <header><button type="button" class="brand routine" id="powerBrand">Rutin<span class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.3 5.3a9 9 0 1 0 11.4 0"/></svg>FF</span><span class="dm">.DM</span></button><nav><a href="#home">Главная</a><a href="#skills">Услуги</a><a class=navExtra href="#process">Как работаю</a><a class=navExtra href="#work">Примеры</a><a href="https://t.me/demakovmikhail">Написать <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></a><button id=theme aria-label="Включить светлую тему"></button></nav></header><script>
