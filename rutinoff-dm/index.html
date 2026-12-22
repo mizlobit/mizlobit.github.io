@@ -117,6 +117,12 @@ html[data-theme=light] #tasks #clockCost :is(input[type=number],select){
 html[data-theme=light] #tasks #clockCost input::-webkit-slider-runnable-track{background:linear-gradient(90deg,#f56627,#ff994d var(--fillTime),#dcd2c9 var(--fillTime));box-shadow:inset 1px 2px 4px #63351033,0 1px 1px white}
 html[data-theme=light] #tasks #clockCost input::-moz-range-track{background:linear-gradient(90deg,#f56627,#ff994d var(--fillTime),#dcd2c9 var(--fillTime));box-shadow:inset 1px 2px 4px #63351033,0 1px 1px white}
 html[data-theme=light] #tasks #clockCost input::-webkit-slider-thumb{box-shadow:0 2px 6px #77360855}
+
+/* Edge-to-edge cover, independent of the content gutters */
+html{overflow-x:clip}
+html body{padding-top:0;margin-top:0}
+html body #home.hero{width:100vw;max-width:none;margin:0 calc(50% - 50vw);border:0;border-radius:0;box-shadow:none;min-height:100svh;height:auto}
+html body #home.hero .portrait{width:100%}
 </style><noscript>Для работы кнопок откройте сайт в Safari с включённым JavaScript.</noscript><div class=hero id=home>
 <img class=portrait src="assets/portrait.jpg" fetchpriority=high alt="Михаил Демаков в профиль">
 <header><button type="button" class="brand routine" id="powerBrand">Rutin<span class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.3 5.3a9 9 0 1 0 11.4 0"/></svg>FF</span><span class="dm">.DM</span></button><nav><a href="#home">Главная</a><a href="#skills">Услуги</a><a class=navExtra href="#process">Как работаю</a><a class=navExtra href="#work">Примеры</a><a href="https://t.me/demakovmikhail">Написать <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></a><button id=theme aria-label="Включить светлую тему"></button></nav></header><script>
