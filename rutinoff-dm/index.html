@@ -161,8 +161,26 @@ body>section{padding-block:56px!important}
 #home .briefing>div{flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Eye light follows the original photograph, including its cover crop. */
+#home .portrait{overflow:hidden;pointer-events:none;isolation:isolate}
+#home .portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:inherit}
+#eyeBand{position:absolute;pointer-events:none;display:none}
+@media(prefers-reduced-motion:no-preference){
+ #eyeBand[data-ready]{display:block}
+ #eyeBand::before,#eyeBand::after{content:"";position:absolute;inset:0 auto 0 0;width:43%;opacity:0;animation:eyeSweep 11s cubic-bezier(.4,0,.5,1) infinite}
+ #eyeBand::before{background:radial-gradient(ellipse,#41190052,transparent 69%);animation-delay:1.45s}
+ #eyeBand::after{background:radial-gradient(ellipse 10% 13%,#fffbe6ad,transparent),radial-gradient(ellipse 31% 32%,#fff1bc87,transparent),radial-gradient(ellipse closest-side,#ffac4961,transparent)}
+ @keyframes eyeSweep{
+  0%,10%{transform:translateX(-30%);opacity:0}
+  29%{opacity:.62}
+  40%{opacity:1}
+  62%{opacity:.6}
+  83%,100%{transform:translateX(177%);opacity:0}
+ }
+}
 </style><noscript>Для работы кнопок откройте сайт в Safari с включённым JavaScript.</noscript><div class=hero id=home>
-<img class=portrait src="assets/portrait.jpg" fetchpriority=high alt="Михаил Демаков в профиль">
+<div class="portrait"><img src="assets/portrait.jpg" fetchpriority=high alt="Михаил Демаков в профиль"><span id="eyeBand" aria-hidden="true"></span></div>
 <header><button type="button" class="brand routine" id="powerBrand">Rutin<span class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.3 5.3a9 9 0 1 0 11.4 0"/></svg>FF</span><span class="dm">.DM</span></button><nav><a href="#home">Главная</a><a href="#skills">Услуги</a><a class=navExtra href="#process">Как работаю</a><a class=navExtra href="#work">Примеры</a><a href="https://t.me/demakovmikhail">Написать <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></a><button id=theme aria-label="Включить светлую тему"></button></nav></header><script>
 const toggle=document.querySelector('#theme')
 function sync(){let light=document.documentElement.dataset.theme==='light';toggle.textContent=light?'☾':'☀';toggle.title=light?'Включить тёмную тему':'Включить светлую тему';toggle.setAttribute('aria-label',toggle.title)}
@@ -472,5 +490,22 @@ document.addEventListener('click',e=>{
  if(node.closest('#list,.names')||node.id==='caseLink')goal('case_view')
 },true)
 el('clockCost').addEventListener('input',()=>goal('calculator_use'),{once:true})
+})()
+
+;(()=>{
+ const photo=document.querySelector('#home .portrait img'),band=document.getElementById('eyeBand')
+ function place(){
+  const w=photo.clientWidth,h=photo.clientHeight
+  if(!photo.naturalWidth||!w||!h)return
+  const scale=Math.max(w/photo.naturalWidth,h/photo.naturalHeight)
+  const W=photo.naturalWidth*scale,H=photo.naturalHeight*scale
+  const [x,y]=getComputedStyle(photo).objectPosition.split(' ').map(v=>parseFloat(v)/100)
+  Object.assign(band.style,{left:((w-W)*x+.305*W)+'px',top:((h-H)*y+.216*H)+'px',width:(.65*W)+'px',height:(.226*H)+'px'})
+  band.dataset.ready=''
+ }
+ photo.addEventListener('load',place)
+ if(window.ResizeObserver)new ResizeObserver(place).observe(photo)
+ window.addEventListener('resize',place,{passive:true})
+ place()
 })()
 </script></html>
