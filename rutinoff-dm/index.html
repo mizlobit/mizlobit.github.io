@@ -204,6 +204,28 @@ html[data-theme=light] body dialog#leadBox{background:#fff8f0!important;color:#2
  body .contact .contact-panel h2{margin-inline:0;padding-inline:0;text-align:left;font-size:min(6.6vw,44px);font-size:min(9.35cqw,44px);line-height:1.09;letter-spacing:-.075em;overflow-wrap:anywhere}
  body .contact .contact-panel h2 i{display:block;letter-spacing:inherit}
 }
+
+/* Contact dialog: raised controls and recessed fields */
+html[data-theme] body dialog#leadBox{
+ --lb-face:linear-gradient(145deg,#2c303a,#22252d);--lb-well:#20232b;--lb-hi:#404550;--lb-low:#14161c;--lb-rim:#ffffff1c;
+ --lb-in:inset 3px 4px 8px var(--lb-low),inset -2px -2px 5px var(--lb-hi),0 1px 1px var(--lb-rim);
+ background:var(--lb-face)!important;border-color:var(--lb-rim);
+ box-shadow:inset 1px 1px 2px var(--lb-hi),inset -1px -1px 2px var(--lb-low),0 24px 64px #09070666,0 6px 14px #09070633
+}
+html[data-theme=light] body dialog#leadBox{
+ --lb-face:linear-gradient(145deg,#faf5ee,#eee6dc);--lb-well:#f0e8de;--lb-hi:#fffdfa;--lb-low:#cfc0b1;--lb-rim:#fff9
+}
+#leadBox :is(select,textarea){background:var(--lb-well);box-shadow:var(--lb-in);border-color:transparent;padding:14px;min-height:48px}
+#leadBox :is(select,textarea):focus{outline:2px solid #dc682e;outline-offset:2px}
+#leadBox div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px;margin:18px 0 10px}
+#leadBox :is(#leadClose,#leadTg,#leadCopy){
+ background:var(--lb-face);border-radius:28px;justify-content:center;text-align:center;
+ box-shadow:inset 1px 1px 1px var(--lb-rim),4px 5px 9px var(--lb-low),-3px -3px 8px var(--lb-hi)
+}
+#leadBox #leadMail{box-shadow:inset 1px 2px 3px #ffdaa4aa,inset -1px -3px 5px #b6462255,0 0 0 4px var(--lb-well),4px 7px 12px var(--lb-low),-4px -4px 9px var(--lb-hi);margin:20px 4px 16px}
+#leadBox :is(#leadClose,#leadTg,#leadCopy,#leadMail){transition:transform .14s,box-shadow .14s}
+body #leadBox :is(#leadClose,#leadTg,#leadCopy):active{transform:translateY(2px);box-shadow:var(--lb-in)}
+body #leadBox #leadMail:active{transform:translateY(2px);box-shadow:inset 2px 4px 8px #90310c88,0 0 0 4px var(--lb-well)}
 </style><noscript>Для работы кнопок откройте сайт в Safari с включённым JavaScript.</noscript><div class=hero id=home>
 <div class="portrait"><img src="assets/portrait.jpg" fetchpriority=high alt="Михаил Демаков в профиль"><span id="eyeBand" aria-hidden="true"></span></div>
 <header><button type="button" class="brand routine" id="powerBrand">Rutin<span class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.3 5.3a9 9 0 1 0 11.4 0"/></svg>FF</span><span class="dm">.DM</span></button><nav><a href="#home">Главная</a><a href="#skills">Услуги</a><a class=navExtra href="#process">Как работаю</a><a class=navExtra href="#work">Примеры</a><a href="https://t.me/demakovmikhail">Написать <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></a><button id=theme aria-label="Включить светлую тему"></button></nav></header><script>
