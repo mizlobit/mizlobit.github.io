@@ -431,7 +431,7 @@ html[data-theme] body #tasks #clockCost .flow button[aria-pressed=true]{backgrou
 #reel h2{font:400 clamp(30px,4.5vw,62px)/1.03 Arial;letter-spacing:-.055em;margin:17px 0 26px;text-wrap:balance}
 #reel i,#reel .label,#reel .scene41,#reel a{color:var(--soft-hot)}
 #reel .film{display:grid;grid-template-columns:55% 1fr;align-items:center;gap:4%}
-#reel .stage41{border-radius:26px;overflow:hidden;box-shadow:var(--soft-key);aspect-ratio:640/400;background:#241e21}
+#reel .stage41{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--soft-key);aspect-ratio:640/400;background:#241e21}
 #reel svg{display:block;width:100%;height:100%}
 #reel .scene41{font:600 14px monospace;letter-spacing:.06em;text-transform:uppercase}
 #reel h3{font:600 clamp(23px,2.3vw,34px)/1.1 Arial;letter-spacing:-.035em;margin:16px 0 12px;text-wrap:balance}
@@ -507,7 +507,7 @@ body:has(#routine48[open]){overflow:hidden}
 #routine48 #match48{display:block;font:600 13px Arial;color:var(--soft-hot);margin-top:14px}
 #routine48 :focus-visible{outline:3px solid var(--soft-hot);outline-offset:2px}
 @media(max-width:460px){#chips48{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style><noscript>Для работы кнопок откройте сайт в Safari с включённым JavaScript.</noscript><div class=hero id=home>
+#reel .stage41{position:relative;isolation:isolate}#reel .stage41 canvas,#reel .stage41 svg:last-child:not(:first-child){position:absolute;inset:0;width:100%;height:100%;pointer-events:none}</style><noscript>Для работы кнопок откройте сайт в Safari с включённым JavaScript.</noscript><div class=hero id=home>
 <div class="portrait"><img src="assets/portrait.jpg" fetchpriority=high alt="Михаил Демаков в профиль"><span id="eyeBand" aria-hidden="true"></span></div>
 <header><a href="#home" class="brand routine" id="powerBrand" aria-label="RutinOFF.space — к началу главной страницы">Rutin<span class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.3 5.3a9 9 0 1 0 11.4 0"/></svg>FF</span><span class="dm">.space</span></a><nav><a href="#home">Главная</a><a href="#skills">Услуги</a><a class=navExtra href="#process">Как работаю</a><a class=navExtra href="#work">Примеры</a><a href="https://t.me/demakovmikhail">Написать <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></a><button id=theme aria-label="Включить светлую тему"></button></nav></header><script>
 const toggle=document.querySelector('#theme')
@@ -933,6 +933,153 @@ get('leadCopy').onclick=async()=>{
 })()
 ;(()=>{
 const root=document.getElementById('reel'),q=s=>root.querySelector(s)
+function toyStudio(){
+const canvas=document.createElement('canvas')
+canvas.width=1120;canvas.height=700
+const g=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:true})
+if(!g)return null
+const prog=g.createProgram()
+function shader(kind,src){
+ const h=g.createShader(kind);g.shaderSource(h,src);g.compileShader(h)
+ if(!g.getShaderParameter(h,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(h))
+ g.attachShader(prog,h)
+}
+shader(g.VERTEX_SHADER,`attribute vec3 dir,corner;
+uniform vec3 center,extent;
+uniform float radius;
+uniform mat3 rot;
+varying vec3 norm;
+void main(){
+ norm=rot*dir;
+ vec3 p=center+rot*(corner*(extent-radius)+dir*radius);
+ gl_Position=vec4((p.x-320.)/320.,(200.-p.y)/200.,-p.z/500.,1.);
+}`)
+shader(g.FRAGMENT_SHADER,`precision mediump float;
+varying vec3 norm;
+uniform vec3 pigment;
+void main(){
+ vec3 n=normalize(norm);
+ vec3 L=normalize(vec3(-.58,-.84,.6));
+ float key=max(0.,dot(n,L));
+ float edge=pow(max(0.,1.-abs(n.z)),3.);
+ float spec=pow(max(dot(n,normalize(L+vec3(0.,0.,1.))),0.),32.);
+ float rim=max(0.,dot(n,normalize(vec3(.86,-.65,-.32))));
+ vec3 c=pigment*(vec3(.56,.51,.53)+.52*key+.12*n.z)+vec3(.34,.30,.24)*spec+vec3(.55,.28,.13)*rim+vec3(.1,.12,.15)*edge;
+ gl_FragColor=vec4(c,1.);
+}`)
+g.linkProgram(prog);if(!g.getProgramParameter(prog,g.LINK_STATUS))throw Error('link')
+g.useProgram(prog);g.enable(g.DEPTH_TEST);g.viewport(0,0,canvas.width,canvas.height)
+const mesh=[],idx=[],axis=[-1,-.58,-.27,-0,0,.27,.58,1]
+for(let d=0;d<3;d++)for(let side of [-1,1]){
+ const base=mesh.length/6
+ for(let i=0;i<8;i++)for(let j=0;j<8;j++){
+  let v=[],c=[];v[d]=c[d]=side;v[(d+1)%3]=axis[i];v[(d+2)%3]=axis[j];c[(d+1)%3]=i<4?-1:1;c[(d+2)%3]=j<4?-1:1
+  const len=Math.hypot(...v);mesh.push(...v.map(x=>x/len),...c)
+  const a=base+i*8+j;if(i<7&&j<7)idx.push(a,a+1,a+8,a+1,a+9,a+8)
+ }
+}
+g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array(mesh),g.STATIC_DRAW)
+for(const [i,name] of ['dir','corner'].entries()){let loc=g.getAttribLocation(prog,name);g.enableVertexAttribArray(loc);g.vertexAttribPointer(loc,3,g.FLOAT,false,24,12*i)}
+g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx),g.STATIC_DRAW)
+const u=Object.fromEntries(['center','extent','radius','rot','pigment'].map(key=>[key,g.getUniformLocation(prog,key)]))
+const {sin,cos}=Math,colors={}
+function rot(y=0,p=0,r=0){
+ const a=cos(y),b=sin(y),c=cos(p),d=sin(p),e=cos(r),f=sin(r)
+ return [e*a,f*a,-b,e*b*d-f*c,f*b*d+e*c,a*d,e*b*c+f*d,f*b*c-e*d,a*c]
+}
+const apply=(m,x,y,z)=>[0,1,2].map(i=>m[i]*x+m[i+3]*y+m[i+6]*z)
+function part(x,y,z,w,h,l,r,col,m=rot()){
+ const rgb=colors[col]||(colors[col]=col.match(/../g).map(c=>parseInt(c,16)/255))
+ g.uniform3f(u.center,x,y,z);g.uniform3f(u.extent,w/2,h/2,l/2);g.uniform1f(u.radius,Math.min(w/2,h/2,l/2,r))
+ g.uniformMatrix3fv(u.rot,false,m);g.uniform3fv(u.pigment,rgb)
+ g.drawElements(g.TRIANGLES,idx.length,g.UNSIGNED_SHORT,0)
+}
+function group(x,y,z,m){
+ return (dx,dy,dz,...args)=>{const [a,b,c]=apply(m,dx,dy,dz);part(x+a,y+b,z+c,...args,m)}
+}
+const dark='252639',ink='171526',white='fff4dc',gold='ffbf43',hot='ff752f'
+function drawToy(k,t,enter,tap,done,zoom){
+ g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT)
+ const beat=Math.sin(6.283*t*3),work=(1-done)*sin(t*105),walk=sin(enter*Math.PI*3)
+ function actor(dm){
+ const side=dm?-1:1,x=dm?518+230*(1-enter)+10*zoom:120-9*zoom,y=dm?98-8*Math.abs(walk)+beat:122+work*1.7+beat
+ const shirt=dm?hot:['4775a3','339181','277d91','ba6684','9267bb','3a628e','308b7e','637aaf','b85743','77588e'][k]
+ const hair=dm?'302333':['432b27','652f26','352634'][k%3]
+ const yaw=side*(.39+.16*sin(t*7)+.18*tap-.16*done)
+ const nod=sin(t*36)*.024+tap*.16+done*.09*sin(t*31)
+ const head=group(x,y,0,rot(yaw,-.04-nod,-side*(.04+.07*beat)))
+ const body=group(x,y+112,-6,rot(side*.19,.1))
+ body(0,17,0,100,134,78,14,shirt)
+ body(0,69,0,104,22,80,6,dark)
+ for(let a of [-1,1])body(a*25,106,0,46,66,68,6,dark)
+ body(0,-60,0,54,36,51,12,gold)
+ body(0,-39,2,81,14,70,7,dm?'b63c1f':dark)
+ body(0,10,39,3,87,3,1,dm?'b9401f':'d2dfea')
+ if(dm){
+ body(2,-1,41,69,35,6,5,dark)
+ const glyph=['1110010001','1001011011','1001010101','1001010001','1110010001']
+ glyph.forEach((row,j)=>[...row].forEach((b,i)=>{if(b==='1')body(-20+i*5,-11+j*5,45,5.2,5.2,2,.6,white)}))
+ }else{
+ body(-17,2,41,34,38,4,4,white);body(-17,-9,44,28,8,2,1,hot);body(-17,3,44,19,3,2,1,dark)
+ }
+ head(0,0,0,119,104,103,25,gold)
+ head(0,-45,-6,131,49,114,20,hair)
+ head(0,-68,-8,45,18,45,8,hair)
+ head(-25,-36,36,70,28,40,13,hair)
+ head(32,-38,36,48,23,39,11,hair)
+ if(!dm&&k%3===2){head(0,-51,0,136,41,120,16,shirt);head(0,-32,50,140,12,65,5,shirt)}
+ if(!dm&&k%3===1)head(-38,-52,-42,61,59,61,28,hair)
+ for(let a of [-1,1]){
+ head(a*54,-19,-1,19,50,88,9,hair)
+ const blink=1-.92*Math.pow(Math.max(0,cos(t*23+(dm?1.5:0))),80)
+ head(a*21,1,52,11,16*blink,4,5,ink)
+ if(blink>.5)head(a*21-1,-2,54,3,4,2,1,white)
+ head(a*21,-13,52,17,4,3,2,hair)
+ if(!dm&&k%3===0){
+ for(let j of [-1,1]){head(a*21,1+j*13,54,35,3,3,1,dark);head(a*21+j*16,1,54,3,27,3,1,dark)}
+ head(0,0,54,10,3,3,1,dark)
+ }
+ if(dm)head(a*39,28,45,13,29,13,6,hair)
+ }
+ if(dm)head(0,40,47,73,15,10,5,hair)
+ for(let i=-7;i<=7;i+=.5)head(i*2,23-(dm?6:done*9-3)*i*i/49,52,4,4,3,1,ink)
+ for(let a of [-1,1]){
+ const near=a===side,reach=dm&&near?tap:0
+ const sx=x+a*55,sy=y+91
+ const hx=dm?sx+a*(7+7*reach+12*walk):near?181+5*work:103+7*work
+ const hy=dm?sy+91-69*reach+walk*5:276+5*work
+ const ex=dm?sx+a*(17+7*reach):sx+a*19,ey=sy+(dm?54:46)-reach*12
+ function limb(ax,ay,bx,by,z,c){part((ax+bx)/2,(ay+by)/2,z,34,Math.hypot(bx-ax,by-ay)+18,39,13,c,rot(0,0,-Math.atan2(bx-ax,by-ay)))}
+ limb(sx,sy,ex,ey,23,shirt);limb(ex,ey,hx,hy,44,shirt)
+ part(hx,hy,72,33,28,33,12,gold)
+ part(hx+side*12,hy-8,81,16,14,15,6,gold)
+ }
+ }
+ part(96,248,-87,141,156,36,18,dark)
+ actor(false);actor(true)
+ part(320,319,40,720,57,135,6,'554051',rot(0,.14))
+ for(let i=0;i<22;i++)part(5+30*i,301,101,19,9,20,4,'835645',rot(0,.12))
+ part(141,296,99,142,9,48,4,dark,rot(0,.27))
+ for(let i=0;i<10;i++)part(82+i*13,288,102,11,7,14,2,'aaaaba',rot(0,.28))
+ part(38,271,110,43,50,42,9,white);part(38,246,110,33,4,32,2,'552c26',rot(0,.18))
+ part(324,278,104,26,54,16,4,dark);part(324,300,112,105,9,23,4,dark)
+}
+return {canvas,drawToy}
+}
+let toys=null
+function mountToys(){
+ const stage=q('.stage41'),svg=stage.querySelector('svg')
+ if(!toys){try{toys=toyStudio()}catch{return}}
+ if(!toys)return
+ const top=svg.cloneNode(false)
+ const cam=parts.camera,fg=cam.cloneNode(false)
+ fg.removeAttribute('class')
+ fg.append(parts.screen,parts.pulse)
+ top.append(fg,parts.caption.previousElementSibling.previousElementSibling,parts.caption.previousElementSibling,parts.caption)
+ const light=parts.room.nextElementSibling.nextElementSibling;while(light.nextElementSibling)light.nextElementSibling.remove()
+ stage.append(toys.canvas,top)
+ toys.canvas.onwebglcontextlost=()=>{toys=null;stage.innerHTML=draw(n);bindParts();paint()}
+}
 const stories=[
 ['Офис','Закупки','Прайс вручную за 25 минут?','Перенесу цены и артикулы в таблицу автоматически. Если после настройки на проверку уйдёт 2 минуты, вы вернёте 23 минуты на каждом прайсе.',10,2,'ПРАЙС','25 → 2 мин','Пример расчёта'],
 ['Кафе','Обслуживание','Гости ждут меню на своём языке?','Соберу меню по QR-коду. Гость сам переключит язык и увидит фото и цены, пока официант обслуживает другие столики.',4,1,'МЕНЮ','RU · TH · EN','Меню на телефоне'],
@@ -1030,6 +1177,7 @@ const tr=(key,v)=>parts[key].setAttribute('transform',v)
 const move=(key,x,y)=>tr(key,'translate('+x+' '+y+')')
 tr('camera','translate(324 202) scale('+(1+.07*enter+.12*zoom)+') translate(-324 -202)')
 move('room',-10*enter,0)
+if(toys){toys.drawToy(n,t,enter,tap,done,zoom)}else{
 move('maker',230*(1-enter)+21*zoom,-6*Math.sin(3*Math.PI*enter)**2+wave*1.4)
 tr('dmhead','rotate('+(9*tap+3*wave)+' 0 38)')
 tr('head','translate('+(-18*zoom)+' 0) rotate('+(10-17*phase(.27,.42)+5*done+Math.sin(t*55)*2*(1-done)+6*(phase(.72,.76)-phase(.76,.81)))+' 0 38)')
@@ -1037,24 +1185,27 @@ const x=527-74*tap,y=292-67*tap
 parts.arm.setAttribute('d','M578 203 Q'+(590-19*tap)+' '+(303-34*tap)+' '+x+' '+y)
 move('finger',x,y)
 move('hand',5*Math.sin(t*41)*(1-done),-5*Math.sin(t*90)**2*(1-done))
+}
 parts.before.style.opacity=1-done;parts.done.style.opacity=done
 move('scan',0,8+123*phase(.45,.61))
 parts.scan.style.opacity=phase(.43,.47)-phase(.58,.62)
 parts.pulse.style.opacity=phase(.45,.49)-phase(.49,.58)
 tr('screen','translate(325 198) scale('+(1+.25*zoom)+') translate(-109 -70)')
 parts.rows.forEach((r,i)=>{let a=phase(.525+i*.046,.61+i*.046);r.style.opacity=a;r.setAttribute('transform','translate('+(1-a)*22+' 0)')})
-parts.eyes.forEach((e,i)=>{let p=t+(i>1?.07:0);e.setAttribute('transform','scale(1 '+(1-.94*Math.max(0,Math.cos(p*26))**70)+')')})
-parts.mouth.forEach((e,i)=>e.setAttribute('d','M19 26Q28 '+(21+done*15+i*5)+' 36 25'))
+if(!toys)parts.eyes.forEach((e,i)=>{let p=t+(i>1?.07:0);e.setAttribute('transform','scale(1 '+(1-.94*Math.max(0,Math.cos(p*26))**70)+')')})
+if(!toys)parts.mouth.forEach((e,i)=>e.setAttribute('d','M19 26Q28 '+(21+done*15+i*5)+' 36 25'))
  const label=t<.2?'Вручную':t<.67?['Разбор прайса','Создание QR-меню','Поиск в CRM','Импорт записей','ИИ готовит задание','Сортировка заявок','Поиск аудитории','ИИ отбирает новости','Бот ставит напоминание','Озвучка аватара'][n]:stories[n][8]
  if(parts.caption.textContent!==label)parts.caption.textContent=label
  track.children[n].style.setProperty('--progress',playing?t:1)
 }
+function bindParts(){
+ parts=Object.fromEntries(['camera','room','maker','arm','finger','head','dmhead','hand','screen','before','done','scan','pulse','caption'].map(key=>[key,q('.'+key+'41')]))
+ parts.rows=Array.from(root.querySelectorAll('.done41 .record44'));parts.eyes=Array.from(root.querySelectorAll('.blink44'));parts.mouth=Array.from(root.querySelectorAll('.smile44'))
+ }
 function scene(i){
  n=i;elapsed=playing?0:duration*.78
  const s=stories[i]
- q('.stage41').innerHTML=draw(i)
- parts=Object.fromEntries(['camera','room','maker','arm','finger','head','dmhead','hand','screen','before','done','scan','pulse','caption'].map(key=>[key,q('.'+key+'41')]))
- parts.rows=Array.from(root.querySelectorAll('.done41 .record44'));parts.eyes=Array.from(root.querySelectorAll('.blink44'));parts.mouth=Array.from(root.querySelectorAll('.smile44'))
+ q('.stage41').innerHTML=draw(i);bindParts();mountToys()
  q('a').href=i<5?'#tasks':'https://t.me/demakovmikhail?text='+encodeURIComponent('Михаил, здравствуйте! Хочу обсудить похожую задачу. Интересует пример «'+s[1]+'». Что потребуется для оценки?');q('a').textContent=i<5?'Рассчитать для себя ↓':'Обсудить задачу ↗'
  q('.scene41').textContent=s[0]+' · '+s[1]
  q('h3').textContent=s[2];q('p').textContent=s[3]
@@ -1063,6 +1214,7 @@ function scene(i){
  paint()
 }
 function tick(now){
+ if(last&&now-last<30){frame=requestAnimationFrame(tick);return}
  elapsed+=last?Math.min(90,now-last):0;last=now
  if(elapsed>=duration&&single){playing=false;single=false;elapsed=duration*.78;paint();sync();return}
  if(elapsed>=duration)scene((n+1)%stories.length);else paint()
