@@ -397,6 +397,19 @@ html[data-theme=light] #home.hero>header.pinned #theme{background:#e8ddd2;box-sh
  html body #home.hero{padding-top:calc(var(--bar-height) + 8px)}
  html body #home.hero>header{padding:calc(5px + env(safe-area-inset-top,0px)) max(4vw,env(safe-area-inset-right)) 5px max(4vw,env(safe-area-inset-left))}
 }
+
+#tasks #clockCost .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:14px;margin:18px 0}
+#tasks #clockCost [hidden]{display:none!important}
+#tasks #clockCost :is(.metrics label,.pick){display:grid;align-content:end;gap:7px;min-width:0;line-height:1.35}
+#tasks #clockCost :is(input[type=number],select){width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:10px}
+#tasks #clockCost .story{font:normal 17px/1.48 Arial;margin:18px 0;max-width:64ch}
+#tasks #clockCost #power,#tasks #clockCost #seeExample{border:1px solid var(--hi);background:transparent;color:var(--hi);padding:12px 16px;border-radius:26px;font-size:15px;box-shadow:var(--soft-key)}
+#tasks #clockCost #power[aria-pressed=true]{box-shadow:var(--soft-in)}
+#tasks #clockCost #gross{font-size:17px;line-height:1.45}
+#tasks #clockCost .fine{line-height:1.5}
+#tasks #clockCost #money{margin-top:14px}
+#tasks #exampleTask,body main #tasks #clockCost{scroll-margin-top:100px}
+@media(max-width:540px){#tasks #clockCost .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#tasks #clockCost :is(#orders,#cost){grid-template-columns:1fr}#tasks #clockCost .lineCost b{font-size:22px}#tasks #clockCost .pick select{padding-inline:6px}}
 </style><noscript>Для работы кнопок откройте сайт в Safari с включённым JavaScript.</noscript><div class=hero id=home>
 <div class="portrait"><img src="assets/portrait.jpg" fetchpriority=high alt="Михаил Демаков в профиль"><span id="eyeBand" aria-hidden="true"></span></div>
 <header><a href="#home" class="brand routine" id="powerBrand" aria-label="RutinOFF.space — к началу главной страницы">Rutin<span class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.3 5.3a9 9 0 1 0 11.4 0"/></svg>FF</span><span class="dm">.space</span></a><nav><a href="#home">Главная</a><a href="#skills">Услуги</a><a class=navExtra href="#process">Как работаю</a><a class=navExtra href="#work">Примеры</a><a href="https://t.me/demakovmikhail">Написать <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></a><button id=theme aria-label="Включить светлую тему"></button></nav></header><script>
@@ -411,33 +424,48 @@ toggle.onclick=()=>{themeMode(document.documentElement.dataset.theme==='dark'?'l
 
 <div class=base>
 <div class=nums><a href="#skills">06<span>Направлений</span></a><a href="#work" onclick="filter(0);unfold()">26<span>Примеров работ</span></a></div>
-<div class=briefing><p>Сделаю сайт, где удобно заказать, и систему, где видно каждую заявку — от первого сообщения до оплаты.</p><div><a href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Узнать стоимость <em>↗</em></a><a href="#skills">Услуги и сроки <em>↓</em></a></div></div>
+<div class=briefing><p>Свяжу сайт, чаты и CRM. Заявки попадут к менеджеру без ручного ввода, а вы увидите путь до оплаты.</p><div><a href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Узнать стоимость <em>↗</em></a><a href="#tasks">Оценить эффект <em>↓</em></a></div></div>
 </div></div>
 <div id="readLine" aria-hidden="true"></div><a id="quick" href="https://t.me/demakovmikhail" hidden>Обсудить проект ↗</a><div class=names><span>Проекты</span><button onclick="show(0)">PME CRM</button><button onclick="show(2)">Easy Rent</button><button onclick="show(4)">CCHINO</button><button onclick="show(5)">FinHome</button><button onclick="show(14)">VIBELAB</button></div>
 <main><div class="pitch" id="tasks">
 <div class=label>Михаил Демаков · разработчик</div>
-<h2>Сколько времени<br>ваш бизнес <i>тратит впустую?</i></h2>
+<h2>Сколько часов<br><i>можно вернуть?</i></h2>
 <div class="costIntro"><div id="clockCost">
-<div class="lineCost"><label for="timeMonth">Передвиньте шкалу — сколько часов в месяц уходит на рутину?</label><b id="timeOut">40 ч</b></div>
-<input id="timeMonth" type="range" min="0" max="160" step="1" value="40" style="--fillTime:25%">
-<div class="ticks" aria-hidden="true"><span>0</span><span>40</span><span>80</span><span>120</span><span>160 ч</span></div>
-<details id="byOps"><summary>Не знаете часы? Посчитать по повторам</summary><section id=effort><div class=label>Оцените свою задачу</div><h2>Сколько времени<br><i>уходит на повторы?</i></h2>
-<div class=effortBox><div><p>Возьмите одну операцию, например перенос заявки из чата в таблицу. Настройте расчёт под свой рабочий день.</p>
-<label>Повторов в день <output for=numberOps>12</output><input id=numberOps type=range min=1 max=100 value=12></label>
-<label>Минут на один повтор <output for=minutesOp>5</output><input id=minutesOp type=range min=1 max=60 value=5></label>
-<label>Рабочих дней в месяц <output for=daysOp>20</output><input id=daysOp type=range min=1 max=31 value=20></label></div>
-<div class=totalBox><small>Время на задачу за месяц</small><b id=hoursOp aria-live=polite>20 ч</b><p>Это текущие затраты времени. Сколько из них можно вернуть, проверим на примере вашей работы.</p><button id="applyHours" hidden>Рассчитать в рублях ↑</button> <a class=cta id=estimate>Обсудить расчёт ↗</a></div></div></section>
-<p id="limit" hidden>Получилось больше 160 часов. Проверьте данные для одного сотрудника.</p></details><div class="params"><label>Сотрудников<input type="number" id="team" min="1" max="10000" inputmode="numeric" value="1" required></label><label>Цена часа, ₽<input id="hourRate" type="number" inputmode="numeric" min="0" max="1000000" value="600"></label><label>Сокращение, %<select id="reduction"><option>25%</option><option selected>50%</option><option>75%</option></select></label><div id="gross"></div></div>
-<div class="cash"><div aria-live="polite"><span id="timeSaved"></span><b id="savedCash"></b><span id="annual"></span></div><a id="discussCost" href="https://t.me/demakovmikhail">Как вернуть эти часы? ↗</a></div>
-<div class="fine">Пример расчёта по вашим настройкам. Это стоимость высвобождённого времени без учёта затрат на внедрение. При фиксированном окладе расходы на зарплату могут остаться прежними.</div>
+<label class="pick">Выберите задачу команды
+<select id="operation"><option>Заявки в CRM</option><option>Ответы о ценах</option><option>Прайсы поставщиков</option><option>Задания на баннеры</option></select></label>
+<div id="manual" class="story"></div>
+<button type="button" id="power" aria-pressed="false">⏻ Выключить рутину</button>
+<div class="fine">Для примера подставлены условные числа. Введите объём работы одного человека и время на одну операцию.</div>
+<div class="metrics">
+<label>Раз в день<input id="numberOps" type="number" min="1" max="100000" value="12" required></label>
+<label>Дней в месяц<input id="daysOp" type="number" min="1" max="31" value="22" required></label>
+<label>Сотрудников<input id="team" type="number" min="1" max="10000" value="1" required></label>
+<label>Сейчас, мин<input id="minutesOp" type="number" min="1" max="1440" value="5" required></label>
 </div>
-<p>Выберите задачу, чтобы посмотреть подходящее решение.</p><details id="chooser"><summary>Помогите подобрать решение</summary><label>В какой сфере вы работаете?<select id="sector"><option>Услуги</option><option>Торговля</option><option>Производство</option><option>Другая сфера</option></select></label><label>Что занимает больше всего времени?<select id="need"><option value="0">Обработка заявок</option><option value="1">Продажи</option><option value="2">Работа с документами</option><option value="3">Подготовка рекламных материалов</option></select></label><label>Сколько сотрудников участвует?<input id="staffCount" type="number" min="1" max="10000" required inputmode="numeric" value="1"></label><button id="matchTask">Показать решение ↓</button></details>
-</div><div class="demoBar scenarios">
+<div class="lineCost"><label for="timeMonth">Сколько минут останется на одну операцию после автоматизации?</label><b id="timeOut"></b></div>
+<input id="timeMonth" type="range" min="0" max="5" value="1">
+<div class="ticks"><span>0 мин</span><span id="maxTime"></span></div>
+<div class="cash"><div aria-live="polite"><span id="timeSaved"></span><b id="savedCash"></b><span id="annual"></span></div></div>
+<details id="money"><summary>Что это даст в деньгах?</summary>
+<label class="pick">Что оценить?<select id="mode"><option value="time">Стоимость времени</option><option value="orders">Дополнительные заказы</option><option value="cost">Сокращение расходов</option></select></label>
+<div id="time" class="metrics"><label>Цена часа, ₽<input id="hourRate" type="number" min="0" max="1000000" value="600" required></label></div>
+<div id="orders" class="metrics" hidden>
+<label>Новых заказов в месяц<input id="ordersN" type="number" min="0" max="100000" value="0" required></label>
+<label>Цена продажи, ₽<input id="price" type="number" min="0" max="100000000" required></label>
+<label>База расчёта<select id="basis"><option value="markup">Наценка</option><option value="margin">Маржа</option></select></label>
+<label id="percentLabel"><span>Наценка, %</span><input id="percent" type="number" min="0" max="10000" step="any" required></label></div>
+<div id="cost" class="metrics" hidden><label>Расходы, которые исчезнут, ₽/мес.<input type="number" min="0" max="100000000" id="cut" required></label></div>
+<div id="budget" class="metrics" hidden><label>Внедрение, ₽<input id="setup" type="number" min="0" max="100000000" required></label><label>Поддержка и сервисы, ₽/мес.<input id="support" type="number" min="0" max="100000000" required></label></div>
+<div id="gross" aria-live="polite"></div><div class="fine" id="explain"></div></details>
+<div class="cash"><a id="discussCost" href="https://t.me/demakovmikhail">Обсудить мой расчёт ↗</a><a id="seeExample" href="#exampleTask">Посмотреть решение ↓</a></div>
+<div class="fine">Расчёт останется у вас. В форме можно проверить текст и отправить его по почте или в Telegram.</div></div>
+<details id="chooser"><summary>Подобрать решение для моей команды</summary><label>Где сейчас ведёте работу?<select id="toolsUsed"><option>Excel или таблицы</option><option>1С</option><option>Мессенджеры</option><option>CRM</option><option>Другое</option></select></label><label>В какой сфере вы работаете?<select id="sector"><option>Услуги</option><option>Торговля</option><option>Производство</option><option>Другая сфера</option></select></label><label>Что занимает больше всего времени?<select id="need"><option value="0">Обработка заявок</option><option value="1">Продажи</option><option value="2">Работа с документами</option><option value="3">Подготовка рекламных материалов</option></select></label><label>Сколько сотрудников участвует?<input id="staffCount" type="number" min="1" max="10000" required inputmode="numeric" value="1"></label><button id="matchTask">Показать решение ↓</button></details>
+</div><div id="exampleTask" class="demoBar scenarios">
 <div class="flow" role="group" aria-label="Выберите задачу"><button>Заявки</button><button>Продажи</button><button>Документы</button><button>ИИ</button></div>
 <div class="scenarioBody" aria-live="polite"><h3></h3><p></p><div class="outcome"><strong>Результат</strong><span></span></div></div>
 <button id="caseLink"></button></div>
 <a id="consult" class="cta" href="https://t.me/demakovmikhail">Получить разбор моего бизнеса ↗︎</a>
-<p class="note">Напишите в Telegram, чем занимаетесь и что хотите улучшить. Предложу решение и назову ориентировочные сроки и стоимость.</p>
+<p class="note">Опишите один рабочий пример без данных клиентов. Предложу, что автоматизировать первым, как проверить результат и от чего зависит цена.</p>
 </div>
 <div class=deck id=showcase><div class=stage><button class=screen id=preview aria-label="Увеличить экран" onclick="enlarge()"></button>
 <div class=rail><div class=dial id=dial><b id=counter></b></div>
@@ -452,7 +480,7 @@ toggle.onclick=()=>{themeMode(document.documentElement.dataset.theme==='dark'?'l
 <h3>Ждут выдачи наличных (1)</h3><div class=box style="border-color:#ffbf40"><b class=gold>●</b> Заявка № 105 <b class=gold style="float:right">15 000 ฿</b><br><small>Выдача в офисе · 09:35</small></div>
 <h3>Новые — не взяты (1)</h3><div class=box style="border-left:3px solid #ffbf40"><small>Заявка № 106</small><br>Обмен RUB → THB</div><h3>Завершённые сегодня (12)</h3><div class=box>● Заявка № 103</div></div>
 </template></main>
-<section id=skills><div class=label>Что можно заказать</div><h2>Что хотите <i>упростить?</i></h2>
+<section id=skills><div class=label>Что можно заказать</div><h2>Услуги <i>и сроки</i></h2>
 <p class=wide>Выберите задачу и посмотрите похожий проект. Сроки на карточках — ориентир для первой версии после получения материалов. Стоимость и дату показа согласуем до начала работы.</p>
 <div class="guides"><a href="./crm/">Разработка CRM под заказ →</a><a href="./sites/">Создание сайтов и QR-меню для кафе →</a><a href="./bots/">Разработка Telegram-ботов и ИИ-помощников →</a></div><div class=offers>
 <article><div class="offerHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3Z M9 4V20 M15 4V20 M5 9H7 M11 13H13 M17 7H19"/></svg><small>3–6 недель</small></div><div class="category">CRM для команды</div><h3>У каждой заявки есть ответственный</h3><p>Настрою очередь заявок и историю клиента. При передаче смены сразу видно, кому перезвонить, кто ждёт оплаты и кому пора выдать заказ.</p><a class=quote href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20CRM%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Обсудить CRM ↗︎</a><button onclick="examples(1)">Примеры CRM ↗</button></article>
@@ -470,7 +498,7 @@ toggle.onclick=()=>{themeMode(document.documentElement.dataset.theme==='dark'?'l
 <h3>Условия работы и гарантии</h3><details><summary>Что я получу при запуске?</summary><p>Покажу, как пользоваться готовым решением. Перед стартом согласуем передачу исходного кода, доступов и инструкции, порядок оплаты и условия поддержки.</p></details><details><summary>Нужно ли готовить техническое задание?</summary><p>Для начала достаточно описать один рабочий день или прислать пример без имён клиентов и личных данных. Я уточню детали, предложу состав первой версии и объясню, от чего зависит цена.</p></details>
 <details open><summary>Как понять, что всё работает?</summary><p>До начала работы согласуем список проверок. Например, для конвертера возьмём образец прайса и сверим каждую строку с ожидаемой таблицей. По этому списку вы принимаете работу.</p></details>
 <details><summary>Что будет, если найдётся ошибка?</summary><p>Предлагаю закрепить в договоре бесплатное исправление ошибок, при которых результат расходится с согласованным заданием. Срок гарантии и время реакции определим до старта. Новые функции оценим отдельно.</p></details>
-<details><summary>Что входит в стоимость?</summary><p>В предложении разделю разработку, правки и поддержку после запуска. Если нужны платные сервисы, хостинг или доступ к ИИ, отдельно укажу регулярные расходы. Дополнительные работы согласуем до их начала.</p></details>
+<details><summary>Как понять, окупится ли автоматизация?</summary><p>Замерьте время на нескольких обычных задачах и сравните с пробным запуском. Для окупаемости разделите цену внедрения на ежемесячное снижение расходов за вычетом поддержки. Если оклад остаётся прежним, проверьте, на какие дополнительные заказы хватит времени и есть ли на них спрос.</p></details><details><summary>Что входит в стоимость?</summary><p>В предложении разделю разработку, правки и поддержку после запуска. Если нужны платные сервисы, хостинг или доступ к ИИ, отдельно укажу регулярные расходы. Дополнительные работы согласуем до их начала.</p></details>
 </section>
 <section class=contact><div class=contact-panel><h2>Что можно <i>автоматизировать?</i></h2><p>«Получаем заявки в трёх чатах. Хочу видеть, кому ещё не ответили» — такого сообщения уже достаточно.</p><p>Напишите мне по почте или в Telegram. Уточню детали и предложу, что включить в первую версию, сколько времени она займёт и как оценить стоимость.</p><a class=cta href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82.%20%D0%9C%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D1%81%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%BE%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%3F">Получить бесплатный разбор ↗</a></div></section><dialog id="leadBox" aria-labelledby="leadTitle">
 <button type="button" id="leadClose" aria-label="Закрыть форму">×</button>
@@ -648,50 +676,67 @@ if(motionOK.matches && 'IntersectionObserver' in window){
  document.querySelectorAll('.offers article,.steps>div,#process details,.contact-panel').forEach(el=>panels.observe(el))
 }
 
-const effortFields=[...document.querySelectorAll('#effort input')]
-function calculateEffort(){
- const [count,minutes,days]=effortFields.map(input=>{
-  input.previousElementSibling.value=input.value
-  return Number(input.value)
- })
- const total=count*minutes*days
- const duration=[Math.floor(total/60)?Math.floor(total/60)+' ч':'',total%60?total%60+' мин':''].filter(Boolean).join(' ')
- document.getElementById('hoursOp').textContent=duration
- document.getElementById('estimate').href='https://t.me/demakovmikhail' + '?text=' + encodeURIComponent('Михаил, здравствуйте! На повторяющуюся задачу уходит '+duration+' в месяц ('+count+' × '+minutes+' мин × '+days+' дн.). Хочу понять, что можно автоматизировать и сколько это будет стоить.')
-}
-effortFields.forEach(field=>field.addEventListener('input',calculateEffort))
-calculateEffort()
-
 ;(()=>{
-const by=id=>document.getElementById(id)
-const slider=by('timeMonth'),rate=by('hourRate'),pct=by('reduction'),link=by('discussCost')
-const fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2})
-function refreshCost(){
- const h=Math.round(Number(slider.value)*100)/100,r=Number(rate.value),fraction=parseInt(pct.value,10),people=by("team"),n=Number(people.value),saved=h*fraction/100*n
- const valid=people.validity.valid&&rate.value!==''&&rate.validity.valid
- slider.style.setProperty('--fillTime',h/160*100+'%')
- slider.setAttribute('aria-valuetext',fmt(h)+' ч в месяц')
- by('timeOut').textContent=fmt(h)+' ч'
- by('gross').textContent=valid?'Ручная работа — '+fmt(Math.round(h*r*n))+' ₽/мес.':!people.validity.valid?'Укажите от 1 до 10 000 сотрудников':'Укажите цену часа от 0 до 1 000 000 ₽'
- by('timeSaved').textContent=!people.validity.valid?'Проверьте число сотрудников':'Можно освободить '+fmt(saved)+' ч в месяц · '+fmt(saved/8)+' раб. дн. по 8 ч'
- by('savedCash').textContent=valid?fmt(Math.round(saved*r))+' ₽/мес.':'—'
- by('annual').textContent=valid?fmt(Math.round(saved*r*12))+' ₽ в год по стоимости времени':''
- if(valid&&!link.hidden&&motionOK.matches)by('savedCash').animate?.([{opacity:.6},{opacity:1}],{duration:180})
- link.hidden=!valid;link.style.display=valid?'':'none';if(!valid){link.removeAttribute('href');return}
- link.href='https://t.me/demakovmikhail'+'?text='+encodeURIComponent('Михаил, здравствуйте! В процессе участвуют '+n+' чел. На каждого приходится '+h+' ч в месяц. '+(valid?'Стоимость часа — '+r+' ₽. ':'')+'Можно ли сократить это время на '+fraction+'% и сколько будет стоить внедрение?')
+const by=id=>document.getElementById(id), val=id=>Number(by(id).value),fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2}),put=(id,v)=>by(id).textContent=v
+const examples=[
+[12,5,1,'Менеджер копирует контакты из чата, создаёт карточку и назначает ответственного.','CRM создаёт карточку и назначает ответственного. Менеджер проверяет данные и отвечает.'],
+[20,4,1,'Сотрудник ищет актуальную цену и каждый раз переписывает ответ.','Клиент видит цены на сайте. Сотрудник уточняет детали заказа.'],
+[4,25,2,'Менеджер переносит артикулы, количество и цены из письма в таблицу.','Конвертер собирает таблицу. Менеджер сверяет спорные строки перед импортом в CRM.'],
+[3,20,5,'Для каждого товара приходится заново описывать стиль и композицию баннера.','ИИ готовит черновик задания по фото и шаблону. Вы проверяете детали.']]
+const op=by('operation'),power=by('power'),slider=by('timeMonth'),link=by('discussCost')
+function story(on){
+ power.setAttribute('aria-pressed',String(on))
+ power.textContent=on?'↶ Показать, как было':'⏻ Выключить рутину'
+ put('manual',(on?'После автоматизации. ':'Сейчас. ')+examples[op.selectedIndex][on?4:3])
 }
-for(const el of [slider,rate,pct,by("team")])el.addEventListener('input',refreshCost)
-pct.addEventListener('change',refreshCost)
-refreshCost()
-const apply=by('applyHours')
-function setHours(){
- const hours=Number(by('numberOps').value)*Number(by('minutesOp').value)*Number(by('daysOp').value)/60
- apply.hidden=hours>160;by("limit").hidden=hours<=160
- apply.textContent='В расчёт выше · '+fmt(hours)+' ч ↑'
- apply.onclick=()=>{by('byOps').open=false;slider.step='any';slider.value=String(hours);refreshCost();by('clockCost').scrollIntoView({block:'center'})}
+power.onclick=()=>story(power.getAttribute('aria-pressed')!=='true')
+function selectOp(i){
+ op.selectedIndex=i;by('need').value=String(i)
+ const [count,before,after]=examples[i]
+ by('numberOps').value=count;by('minutesOp').value=before;slider.max=before;slider.value=after
+ story(false);refresh()
 }
-effortFields.forEach(el=>el.addEventListener('input',setHours))
-setHours()
+op.onchange=()=>{chooseTask(op.selectedIndex);selectOp(op.selectedIndex)}
+choices.forEach((button,i)=>button.addEventListener('click',()=>{if(i!==op.selectedIndex)selectOp(i)}))
+function refresh(){
+ const mode=by('mode').value,markup=by('basis').value==='markup'
+ for(const id of ['time','cost','orders'])by(id).hidden=id!==mode
+ by('budget').hidden=mode==='time'
+ by('percent').max=markup?10000:100
+ by('percentLabel').firstElementChild.textContent=markup?'Наценка, %':'Маржа, %'
+ const before=val('minutesOp'),count=val('numberOps'),days=val('daysOp'),team=val('team')
+ if(by('minutesOp').validity.valid)slider.max=before
+ const after=+slider.value,total=count*days*team,free=total*(before-after)/60
+ slider.style.setProperty('--fillTime',after/slider.max*100+'%')
+ slider.setAttribute('aria-valuetext',after+' мин')
+ put('timeOut',after+' мин');put('maxTime',slider.max+' мин')
+ const valid=ids=>ids.every(id=>by(id).validity.valid)
+ const ok=valid(['minutesOp','numberOps','daysOp','team'])&&count*before<=1440
+ put('timeSaved',ok?fmt(total)+' операций в месяц · '+fmt(total*before/60)+' ч → '+fmt(total*after/60)+' ч':'Проверьте значения. На одного человека приходится не более 24 часов в сутки.')
+ put('savedCash',ok?fmt(free)+' ч в месяц':'—')
+ put('annual',ok?'Столько времени может освободиться у команды. Это '+fmt(free/8)+' рабочих дней по 8 часов.':'')
+ link.hidden=!ok
+ let result='',hint='',extra=''
+ if(mode==='time'){
+ hint='Часы × цена часа. При фиксированном окладе зарплата останется прежней. Эти часы можно направить на другие задачи.'
+ if(ok&&valid(['hourRate']))result='Стоимость времени — '+fmt(free*val('hourRate'))+' ₽/мес.'
+ }else{
+ hint=mode==='cost'?'Укажите только реальные расходы, например оплату сверхурочных или подрядчика.':'Укажите заказы, на которые есть спрос и хватит мощности. Учитывайте все переменные затраты. Наценка 50% на затраты соответствует марже 33,33% от цены продажи.'
+ hint+=' Для расчёта окупаемости укажите затраты на проект. Если затрат нет, введите 0.'
+ if(ok&&valid(['setup','support',...(mode==='cost'?['cut']:['ordersN','price','percent'])])){
+ const p=val('percent'),share=markup?p/(100+p):p/100
+ const net=(mode==='cost'?val('cut'):val('ordersN')*val('price')*share)-val('support')
+ result=(mode==='cost'?'Снижение расходов':'Вклад новых заказов')+' за вычетом поддержки — '+fmt(net)+' ₽/мес. '+(net<=0?'Положительного эффекта нет.':val('setup')?'Окупаемость ≈ '+fmt(val('setup')/net)+' мес.':'Без начальных вложений.')
+ }
+ }
+ put('gross',ok?result||'Заполните поля расчёта и проверьте значения.':'Сначала проверьте данные о времени.')
+ put('explain',hint)
+ if(by('money').open&&result)extra=' '+result
+ link.href='https://t.me/demakovmikhail?text='+encodeURIComponent('Михаил, здравствуйте! Задача — '+op.value.toLowerCase()+'. На человека: '+count+' раз в день, '+days+' дн./мес., сотрудников — '+team+'. Если сократить время с '+before+' до '+after+' мин, освободится '+fmt(free)+' ч/мес.'+extra+' Реально ли это и сколько стоит внедрение?')
+}
+by('clockCost').addEventListener('input',refresh)
+by('money').ontoggle=refresh
+selectOp(0)
 })()
 
 ;(()=>{
@@ -710,7 +755,7 @@ const staff=el('staffCount');team.addEventListener('input',()=>staff.value=team.
  if(!staff.reportValidity())return
  document.querySelectorAll('#tasks .flow button')[+task.value].click()
  const link=el('consult'),url=new URL(link.href)
- url.searchParams.set('text',url.searchParams.get('text')+' Сфера — '+sector.value+'. Сотрудников в процессе — '+team.value+'.')
+ url.searchParams.set('text',url.searchParams.get('text')+' Сфера — '+sector.value+'. Сейчас используем: '+el('toolsUsed').value+'. Сотрудников в процессе — '+team.value+'.')
  link.href=url.href
  const card=document.querySelector('.scenarios')
  card.tabIndex=-1;card.focus({preventScroll:true});card.scrollIntoView({block:'start'})
@@ -762,7 +807,6 @@ document.addEventListener('click',e=>{
  const idx=Array.from(document.querySelectorAll('#skills .quote')).indexOf(a)
  type.selectedIndex=idx>=0?idx+1:a.id==='discussCost'?4:0
  prefill=(a.id==='discussCost'||a.id==='consult'||a.classList.contains('askCase'))?draft.replace(/^Михаил, здравствуйте!\s*/,''):''
- if(a.id==='discussCost')prefill+=' По расчёту — '+get('savedCash').textContent+' по стоимости времени.'
  note.value=prefill
  }
  update();box.showModal();box.scrollTop=0
