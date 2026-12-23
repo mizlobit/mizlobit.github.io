@@ -905,7 +905,6 @@ const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
 function draw(k){
  const s=stories[k],glow=['#ffb56c','#ffc878','#ef8954','#f9b895','#ffa477','#406780','#d7c892','#384565','#ffde9c','#b5799a'][k]
  const shirt=['#525467','#8d4f36','#33636b','#ad5f6c','#705384','#405579','#448370','#446692','#683c46','#885986'][k]
- const hair=k%3===1?'<circle cx="98" cy="103" r="31" fill="#241c22"/><path d="M106 116Q61 133 71 212l49-21z" fill="#241c22"/>':k%3===2?'<path d="M98 121q9-73 91-24l28 23z" fill="'+shirt+'"/>':'<path d="M147 136h17m0-7h25v17h-25z" stroke="#332329" stroke-width="4" fill="none"/>'
  const places=[
  '<path fill="#513632" d="M0 156V80h44v25h26V62h45v60h28V87h54v69z"/>'+repeat(5,i=>'<path stroke="#ffd29c" stroke-width="5" d="M'+(14+i*20)+' 124v12"/>')+'<path stroke="#2c2323" stroke-width="9" d="M98 0v164M0 49h192"/>',
  '<path fill="#3c2420" d="M0 0h640v35H0z"/>'+repeat(3,i=>'<g transform="translate('+ (50+i*112)+' 0)"><path stroke="#201918" stroke-width="4" d="M0 0v58"/><ellipse cy="76" rx="24" ry="15" fill="#ffd694"/><path d="M-35 76Q0 5 35 76Z" fill="#292221"/></g>')+'<text x="249" y="84" fill="#ffbf7c" font-size="37" letter-spacing="6">CAFÉ</text>',
@@ -918,40 +917,92 @@ function draw(k){
 "<path d=\"M0 130L160 0h100L30 210H0M320 0h54L147 210H90\" fill=\"#fff2d1\" opacity=\".32\"/><path d=\"M0 185V75h87v110h90V40h53v145h122v-75h69v75h69V58h152v152H0\" fill=\"#594a54\"/><path stroke=\"#28212b\" stroke-width=\"12\" d=\"M90 0v210M430 0v210M0 115h640\"/><g transform=\"translate(290 16)\"><rect width=\"120\" height=\"85\" rx=\"12\" fill=\"#fff0d8\"/><rect width=\"120\" height=\"21\" rx=\"7\" fill=\"#f36b3b\"/><text x=\"39\" y=\"69\" font-size=\"42\" fill=\"#37262a\">15</text></g>",
 "<rect width=\"640\" height=\"210\" fill=\"#3d2544\"/><path fill=\"#ffbd85\" opacity=\".29\" d=\"M40 0l270 210H0zm556 0L360 210h280z\"/><rect x=\"220\" y=\"29\" width=\"171\" height=\"76\" rx=\"13\" fill=\"#211b29\"/><text x=\"244\" y=\"79\" font-weight=\"bold\" font-size=\"34\" fill=\"#ff7753\">● REC</text><path fill=\"#161722\" d=\"M448 42h100v70H448zM549 65l47-24v72l-47-21z\"/><circle cx=\"491\" cy=\"33\" r=\"25\" fill=\"#161722\"/>"
  ]
- return `<svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
- <defs><linearGradient id="wall41" x2="1" y2="1"><stop stop-color="${glow}"/><stop offset=".55" stop-color="#77412f"/><stop offset="1" stop-color="#281e23"/></linearGradient><linearGradient id="coat41" x2="1" y2=".4"><stop stop-color="#ffaf67"/><stop offset="1" stop-color="#e34f20"/></linearGradient></defs>
- <rect width="640" height="400" fill="url(#wall41)"/>${places[k]}
- <path fill="#271f24" opacity=".6" d="M0 210h640v190H0z"/>
- <rect x="38" y="194" width="105" height="151" rx="40" fill="#1b1b24"/>
- <path fill="${shirt}" d="M72 350q-4-167 52-168 58 3 67 168"/>
- <g class="head41"><path fill="#db8254" d="M123 190v-48l9-48 53 16 1 30 12 15-13 3q1 31-26 22l-3 23z"/><path fill="#241c22" d="M116 164q-57-83 39-86 47 1 39 42l-38-2-8 27-13-5-4 24z"/><circle cx="175" cy="138" r="3"/><path stroke="#32212a" stroke-width="3" d="M170 165h12"/>${hair}</g>
- <path stroke="${shirt}" stroke-width="44" stroke-linecap="round" fill="none" d="M120 229l41 70 61-4"/>
- <g class="hand41"><path stroke="#ef9a66" stroke-width="19" stroke-linecap="round" d="M222 295l36 4"/></g>
- <path fill="#221d21" d="M0 311h640v89H0z"/><path fill="#af6441" d="M0 311h640v9H0z"/>
- <path stroke="#15161c" stroke-width="14" d="M337 258v48m-53 0h108"/>
- <rect x="234" y="131" width="207" height="146" rx="14" fill="#16171b" stroke="#59443c" stroke-width="4"/>
- <g class="before41"><text x="337" y="175" fill="#ffb77a" text-anchor="middle" font-size="24">${s[6]}</text>${repeat(3,i=>'<rect x="260" y="'+(193+i*21)+'" width="'+(150-i*20)+'" height="9" rx="4" fill="#747580"/>')}</g>
- <g class="papers41">${repeat(4,i=>'<rect x="'+(458+i*4)+'" y="'+(298-i*15)+'" width="119" height="13" rx="4" fill="#ffe4c7"/>')}</g>
- <g class="maker41"><path d="M468 311l7-126q52-71 109-2l33 128" fill="url(#coat41)"/><path fill="#dc8150" d="M512 164v-29q-25 4-23-22l-10-4 10-17 6-30 61 17-9 84z"/><path fill="#241e22" d="M486 81q-4-52 66-30 32 12-2 79l-15-24-11 6-6-28zM488 115l21 3 10-14 6 21-14 17q-26 4-23-27"/><circle cx="499" cy="94" r="3"/><text x="532" y="202" font-weight="bold" font-size="19" fill="#351e1c">DM</text><text x="534" y="224" font-size="16" font-weight="bold" fill="#391e14">ИИ</text>
- <g class="arm41"><path stroke="#f88544" stroke-width="37" fill="none" stroke-linecap="round" d="M497 192l-28 62-49-18"/><path stroke="#f7b27b" stroke-linecap="round" stroke-width="16" d="M413 233l-33-12"/></g></g>
- <g class="done41" text-anchor="middle"><circle cx="337" cy="176" r="25" fill="#ff8349"/><path stroke="#201b1b" stroke-width="6" fill="none" d="M324 174l10 11 17-20"/><text x="337" y="245" fill="#fff6ee" font-size="28" font-weight="700">${s[7]}</text></g>
- <text x="26" y="369" fill="#ff9659" font-weight="bold" font-size="24">${String(k+1).padStart(2,'0')} / ${stories.length}</text><text class="caption41" x="612" y="369" text-anchor="end" fill="#fff4e5" font-size="26"></text></svg>`
+ return art(k,s,glow,shirt,places)
+}
+function art(k,s,glow,shirt,places){
+const orange='#ff8849',mint='#87efd1',cream='#fff4df'
+const rect=(x,y,w,h,c,r=5)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}"/>`
+const txt=(x,y,a,size=16,c=cream)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${size}" font-weight="700">${a}</text>`
+const line=(d,c,w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+const eyes=(x,y)=>`<g transform="translate(${x} ${y})"><g class="blink44"><path d="M-7 0Q-2-9 6-1Q3 6-7 0" fill="#fff1dd"/>${dot(2,-1,4,'#251925')}${dot(3,-3,1.3,'white')}</g></g>`
+function face(dm){
+return `<g transform="${dm?'translate(524 110) scale(-1 1)':'translate(121 135)'}"><g class="${dm?'dmhead':'head'}41">
+<path fill="url(#skin44)" d="M-39-17Q-35-67 16-50Q50-41 47-3L54 12Q55 16 46 17Q44 46 26 48L-1 44Q-28 39-37 10Z"/>
+<path fill="#b74e36" opacity=".35" d="M-35-13Q-9-19 5 19Q11 40 39 43L9 47Q-40 38-35-13"/>
+${!dm&&k%3===1?`<path fill="#281c27" d="M-25-24Q-72-54-65 9L-75 74Q-30 61-20 18"/>${dot(-48,-39,28,'#291c29')}`:''}
+<path fill="url(#hair44)" d="M-40 17Q-66-23-43-44L-50-49Q-34-63-5-60Q18-74 45-55L55-57Q62-30 32-27L3-30Q8-14-12-5L-15 13-25 5Z"/>
+${line('M-41-35Q-27-57 1-51T43-48','#674040',3)}
+${dot(-18,9,10,'#ed9763')}${line('M-22 8Q-17 3-14 11','#af543e',2)}
+${dm?'<path fill="#35212a" d="M-12 9Q-2 32 12 27L30 18 46 21Q47 53 22 54Q-13 51-12 9"/>':''}
+${eyes(14,0)}${eyes(40,-2)}
+${line('M4-11Q11-17 22-12M35-13L44-14','#39212a',4)}
+${line('M30 1L34 12 28 13','#b05238',2)}
+<path class="smile44" fill="none" stroke="${dm?'#fff2d6':'#852f2b'}" stroke-linecap="round" stroke-width="3" d="M19 26Q28 24 36 25"/>
+${!dm&&k%3===0?line('M-12-3L2-2M1-6H26Q28 15 13 12Q1 13 1-6M26-2H32M32-7H50Q53 11 42 10Q32 11 32-7','#272030',3):''}
+${!dm&&k%3===2?`<path d="M-52-24Q-34-88 40-47L67-30Q64-21 39-25Z" fill="${shirt}"/>${line('M-47-25L42-28',orange,3)}`:''}
+</g></g>`}
+const rows=(labels)=>labels.map((a,i)=>`<g class="record44">${rect(9,36+i*32,200,27,'#313643')}${dot(23,49+i*32,5,i===0?orange:mint)}${txt(36,55+i*32,a,15)}</g>`).join('')
+let result=[rows(['КГ-10     20 м     150 ₽','КГ-16     12 м     210 ₽','Итого     5 520 ₽']),
+`<g class="record44">${rect(9,37,88,88,cream)}${repeat(13,x=>repeat(13,y=>((x*y+x*3+y*7)%11<5?rect(14+6*x,42+6*y,6,6,'#191d27',0):'')))}${[ [13,41],[67,41],[13,95] ].map(([x,y])=>rect(x,y,24,24,'#161925',0)+rect(x+4,y+4,16,16,cream,0)+rect(x+8,y+8,8,8,'#161925',0)).join('')}</g>${['RU','TH','EN'].map((l,i)=>`<g class="record44">${rect(111,36+i*32,97,27,i===1?orange:'#303643')}${txt(144,56+i*32,l)}</g>`).join('')}`,
+rows(['Байк № 024','Договор найден','Возврат   18:00']),
+rows(['09:30    Стрижка','11:00    Укладка','12:30    Маникюр']),
+`<g class="record44">${rect(10,36,83,90,'#6b4874')}${dot(50,77,32,orange)}${rect(39,55,23,50,cream)}${rect(44,49,13,10,'#252233')}${rect(42,73,18,11,'#d46332')}</g><g class="record44">${txt(104,58,'БРИФ')}${txt(104,84,'4 : 5',21,mint)}${[orange,cream,'#9660af'].map((c,i)=>dot(116+29*i,110,11,c)).join('')}</g>`,
+rows(['№ 104   Выдача','№ 105   Проверка','№ 106   Новая']),
+`<g class="record44">${rect(10,36,198,92,'#354643')}${line('M12 84H208M58 38V127M124 40V128M170 40V128','#63746c',6)}${line('M23 110H58V84H170V58',orange,6)}${dot(170,58,10,mint)}${txt(76,65,'Зал 3',18)}</g>`,
+rows(['Транспорт   09:15','Туризм         09:30','Бизнес         10:00']),
+`<g class="record44">${rect(15,39,188,85,'#363843',13)}${txt(63,80,'15:00',34,mint)}${txt(36,107,'Перезвонить',19)}</g>`,
+`<g class="record44">${rect(10,35,198,75,'#674462')}${dot(109,60,18,'#f7b17a')}<path fill="#292537" d="M70 110Q109 53 148 110M91 60Q91 29 126 49L129 61 112 50Z"/>${txt(19,55,'●',17,orange)}${repeat(29,i=>rect(10+7*i,121-6*Math.sin(i)**2,4,6+9*Math.sin(i)**2,mint,2))}</g>`][k]
+return `<svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" font-family="Arial,sans-serif">
+<defs>${[['wall41',glow,'#302434'],['skin44','#ffcc93','#d77149'],['hair44','#4d2e31','#181929'],['coat44','#ffb15d','#db441d'],['tee44',shirt,'#212333'],['desk44','#573838','#211e29']].map(([id,a,b])=>`<linearGradient id="${id}" x2=".45" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')}<radialGradient id="light44"><stop stop-color="#ffca7b" stop-opacity=".85"/><stop offset="1" stop-color="#ff8944" stop-opacity="0"/></radialGradient></defs>
+<g class="camera41">${rect(-50,-50,740,490,'url(#wall41)')}<g class="room41">${places[k]}</g>${rect(-40,-40,740,420,'#1e192756')}${dot(295,125,220,'url(#light44)')}
+${rect(20,189,112,135,'#191a26',36)}
+<path d="M41 317Q39 210 91 187L132 185Q184 191 195 318" fill="url(#tee44)"/>
+${line('M106 161L106 196','#d67c51',33)}${line('M83 190Q105 226 137 193',shirt,10)}${face(false)}
+<g class="maker41"><path fill="url(#coat44)" d="M444 319L453 200Q463 151 513 150Q591 149 606 208L630 320Z"/>
+${line('M538 126L536 164','#d77a51',36)}${line('M502 158Q525 202 566 155','#aa361c',9)}${line('M555 177L555 309','#b33d22',3)}
+${face(true)}${txt(488,203,'DM',25,'#321f26')}${txt(493,223,'ИИ',15,'#321f26')}
+<path class="arm41" fill="none" stroke="#f58a3a" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="finger41">${dot(0,0,14,'#f5a26c')}${line('M0-6L-24-12','#ffc18b',10)}</g></g>
+${rect(-40,306,720,100,'url(#desk44)')}${line('M0 306H640','#e79762',4)}
+${rect(143,294,139,14,'#191d28')}${repeat(9,i=>rect(148+i*14,292,11,6,'#918685',2))}
+<g class="hand41">${line('M84 227L115 287 177 288',shirt,37)}${line('M190 287L210 287 222 293','#ffb881',14)}</g>
+${rect(35,265,48,42,cream,9)}${line('M78 274Q107 274 80 295',cream,6)}${rect(39,263,41,6,'#683d31')}
+${line('M324 254V297M272 299H381','#161822',14)}
+<g class="screen41" transform="translate(216 128)">${rect(-5,-5,228,150,'#ba8165',14)}${rect(-3,-3,224,146,'#161923',12)}
+<g class="before41">${txt(13,26,s[6],18,orange)}${rows([['Письмо № 1','КГ-10 / 20 м','Цена за метр?'],['Есть на тайском?','А на английском?','Сколько стоит?'],['Чат с клиентом','Фото договора','Какой номер?'],['Журнал за день','Имена и услуги','Сверить время'],['Фото товара','Цвет и формат','Условия акции'],['Кто оплатил?','Кому выдать?','Кто в очереди?'],['Где занятие?','Какой этаж?','Какая аудитория?'],['12 вкладок','Новые статьи','Есть повторы'],['Встреча','Записка','Когда звонить?'],['Новая цена','Переписать текст','Снять заново?']][k])}</g>
+<g class="done41">${txt(11,25,s[7],20,mint)}${result}</g>
+<g class="scan41">${rect(4,0,209,4,orange)}${rect(4,-12,209,12,'#ff994444')}</g></g>
+<g class="pulse41">${dot(429,213,85,'url(#light44)')}<circle cx="429" cy="213" r="28" fill="none" stroke="#ffda9b" stroke-width="3"/></g></g>
+${rect(0,333,640,67,'#191821',0)}${txt(22,375,String(k+1).padStart(2,'0')+' / 10',22,orange)}<text class="caption41" x="617" y="375" text-anchor="end" font-weight="bold" font-size="24" fill="${cream}"></text></svg>`
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),track=q('.track41'),pause=q('.pause41')
 let single=false,n=0,elapsed=0,playing=!reduced.matches,visible=false,last=0,frame=0,parts
 const duration=9000,clamp=x=>Math.max(0,Math.min(1,x)),ease=x=>1-(1-clamp(x))**3
 track.innerHTML=stories.map(s=>'<button>'+s[0]+'</button>').join('')
 function paint(){
- const t=elapsed/duration,enter=clamp((t-.17)/.25),tap=ease((t-.37)/.12)-ease((t-.5)/.14),done=ease((t-.49)/.09)
- const move=(name,x,y)=>parts[name].setAttribute('transform','translate('+x+' '+y+')')
- move('maker',230*(1-enter),-Math.abs(Math.sin(enter*Math.PI*3))*7)
- parts.arm.setAttribute('transform','rotate('+(-60*(1-tap))+' 497 192)')
- move('hand',0,Math.sin(t*95)*4*(1-done))
- parts.head.setAttribute('transform','rotate('+(7+Math.sin(t*32)*2-14*done)+' 143 180)')
- move('papers',0,-54*done)
- parts.papers.style.opacity=parts.before.style.opacity=1-done
- parts.done.style.opacity=done
- const label=t<.2?'Вручную':t<.54?['Разбор прайса','Создание QR-меню','Поиск в CRM','Импорт записей','ИИ готовит задание','Сортировка заявок','Поиск аудитории','ИИ отбирает новости','Бот ставит напоминание','Озвучка аватара'][n]:stories[n][8]
+ const t=elapsed/duration, smooth=x=>{let u=clamp(x);return u*u*(3-2*u)},phase=(a,b)=>smooth((t-a)/(b-a))
+const enter=phase(.13,.39),tap=phase(.33,.49)-phase(.51,.65),done=phase(.51,.59),zoom=phase(.54,.72)-phase(.9,1),wave=Math.sin(2*Math.PI*t*3)
+const tr=(key,v)=>parts[key].setAttribute('transform',v)
+const move=(key,x,y)=>tr(key,'translate('+x+' '+y+')')
+tr('camera','translate(324 202) scale('+(1+.07*enter+.12*zoom)+') translate(-324 -202)')
+move('room',-10*enter,0)
+move('maker',230*(1-enter)+21*zoom,-6*Math.sin(3*Math.PI*enter)**2+wave*1.4)
+tr('dmhead','rotate('+(9*tap+3*wave)+' 0 38)')
+tr('head','translate('+(-18*zoom)+' 0) rotate('+(10-17*phase(.27,.42)+5*done+Math.sin(t*55)*2*(1-done)+6*(phase(.72,.76)-phase(.76,.81)))+' 0 38)')
+const x=527-74*tap,y=292-67*tap
+parts.arm.setAttribute('d','M578 203 Q'+(590-19*tap)+' '+(303-34*tap)+' '+x+' '+y)
+move('finger',x,y)
+move('hand',5*Math.sin(t*41)*(1-done),-5*Math.sin(t*90)**2*(1-done))
+parts.before.style.opacity=1-done;parts.done.style.opacity=done
+move('scan',0,8+123*phase(.45,.61))
+parts.scan.style.opacity=phase(.43,.47)-phase(.58,.62)
+parts.pulse.style.opacity=phase(.45,.49)-phase(.49,.58)
+tr('screen','translate(325 198) scale('+(1+.25*zoom)+') translate(-109 -70)')
+parts.rows.forEach((r,i)=>{let a=phase(.525+i*.046,.61+i*.046);r.style.opacity=a;r.setAttribute('transform','translate('+(1-a)*22+' 0)')})
+parts.eyes.forEach((e,i)=>{let p=t+(i>1?.07:0);e.setAttribute('transform','scale(1 '+(1-.94*Math.max(0,Math.cos(p*26))**70)+')')})
+parts.mouth.forEach((e,i)=>e.setAttribute('d','M19 26Q28 '+(21+done*15+i*5)+' 36 25'))
+ const label=t<.2?'Вручную':t<.67?['Разбор прайса','Создание QR-меню','Поиск в CRM','Импорт записей','ИИ готовит задание','Сортировка заявок','Поиск аудитории','ИИ отбирает новости','Бот ставит напоминание','Озвучка аватара'][n]:stories[n][8]
  if(parts.caption.textContent!==label)parts.caption.textContent=label
  track.children[n].style.setProperty('--progress',playing?t:1)
 }
@@ -959,7 +1010,8 @@ function scene(i){
  n=i;elapsed=playing?0:duration*.78
  const s=stories[i]
  q('.stage41').innerHTML=draw(i)
- parts=Object.fromEntries(['maker','arm','hand','head','papers','before','done','caption'].map(key=>[key,q('.'+key+'41')]))
+ parts=Object.fromEntries(['camera','room','maker','arm','finger','head','dmhead','hand','screen','before','done','scan','pulse','caption'].map(key=>[key,q('.'+key+'41')]))
+ parts.rows=Array.from(root.querySelectorAll('.done41 .record44'));parts.eyes=Array.from(root.querySelectorAll('.blink44'));parts.mouth=Array.from(root.querySelectorAll('.smile44'))
  q('a').href=i<5?'#tasks':'https://t.me/demakovmikhail?text='+encodeURIComponent('Михаил, здравствуйте! Хочу обсудить похожую задачу. Интересует пример «'+s[1]+'». Что потребуется для оценки?');q('a').textContent=i<5?'Рассчитать для себя ↓':'Обсудить задачу ↗'
  q('.scene41').textContent=s[0]+' · '+s[1]
  q('h3').textContent=s[2];q('p').textContent=s[3]
@@ -969,7 +1021,7 @@ function scene(i){
 }
 function tick(now){
  elapsed+=last?Math.min(90,now-last):0;last=now
- if(elapsed>=duration&&single){playing=false;single=false;elapsed=duration;paint();sync();return}
+ if(elapsed>=duration&&single){playing=false;single=false;elapsed=duration*.78;paint();sync();return}
  if(elapsed>=duration)scene((n+1)%stories.length);else paint()
  frame=requestAnimationFrame(tick)
 }
