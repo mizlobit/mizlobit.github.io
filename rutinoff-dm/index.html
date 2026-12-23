@@ -410,6 +410,22 @@ html[data-theme=light] #home.hero>header.pinned #theme{background:#e8ddd2;box-sh
 #tasks #clockCost #money{margin-top:14px}
 #tasks #exampleTask,body main #tasks #clockCost{scroll-margin-top:100px}
 @media(max-width:540px){#tasks #clockCost .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#tasks #clockCost :is(#orders,#cost){grid-template-columns:1fr}#tasks #clockCost .lineCost b{font-size:22px}#tasks #clockCost .pick select{padding-inline:6px}}
+
+#tasks #clockCost .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 24px}
+#tasks #clockCost .flow button{white-space:normal;min-width:0;min-height:58px;height:auto;padding:12px 9px;font:600 15px/1.25 Arial;letter-spacing:normal;border-radius:18px;background:var(--soft-face);color:var(--soft-ink);box-shadow:var(--soft-key)}
+html[data-theme] body #tasks #clockCost .flow button[aria-pressed=true]{background:linear-gradient(120deg,#ffa36b,#ff7841);color:#311808;box-shadow:inset 0 2px 6px #9d40195c}
+#tasks #clockCost .route{display:grid;gap:18px;max-width:65ch;margin:0 0 24px}
+#tasks #clockCost .route div{font:400 clamp(16px,1.5vw,19px)/1.45 Arial}
+#tasks #clockCost .route strong,#tasks #clockCost .estimateTitle{display:block;color:var(--hi);font:600 13px/1.35 Arial;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+#tasks #clockCost #trial{color:var(--hi);font-size:16px;text-decoration:underline;text-underline-offset:4px;min-height:44px;text-align:left}
+#tasks #clockCost .estimateTitle{border-top:1px solid #97887966;padding-top:24px;margin-top:20px}
+#tasks #clockCost .fine{font-size:14px;max-width:72ch}
+#tasks #clockCost #timeSaved{font-size:16px;line-height:1.45;margin-bottom:10px}
+#tasks #clockCost #savedCash{line-height:1.2}
+#tasks #clockCost .cash a{display:flex;align-items:center;justify-content:center}
+#tasks #clockCost #discussCost[hidden]{display:none!important}
+@media(max-width:850px){#tasks #clockCost .flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){#tasks #clockCost .flow button{font-size:14px;padding:9px 5px}}
 </style><noscript>Для работы кнопок откройте сайт в Safari с включённым JavaScript.</noscript><div class=hero id=home>
 <div class="portrait"><img src="assets/portrait.jpg" fetchpriority=high alt="Михаил Демаков в профиль"><span id="eyeBand" aria-hidden="true"></span></div>
 <header><a href="#home" class="brand routine" id="powerBrand" aria-label="RutinOFF.space — к началу главной страницы">Rutin<span class="off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.3 5.3a9 9 0 1 0 11.4 0"/></svg>FF</span><span class="dm">.space</span></a><nav><a href="#home">Главная</a><a href="#skills">Услуги</a><a class=navExtra href="#process">Как работаю</a><a class=navExtra href="#work">Примеры</a><a href="https://t.me/demakovmikhail">Написать <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5M6 5H19V18"/></svg></a><button id=theme aria-label="Включить светлую тему"></button></nav></header><script>
@@ -424,23 +440,18 @@ toggle.onclick=()=>{themeMode(document.documentElement.dataset.theme==='dark'?'l
 
 <div class=base>
 <div class=nums><a href="#skills">06<span>Направлений</span></a><a href="#work" onclick="filter(0);unfold()">26<span>Примеров работ</span></a></div>
-<div class=briefing><p>Свяжу сайт, чаты и CRM. Заявки попадут к менеджеру без ручного ввода, а вы увидите путь до оплаты.</p><div><a href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Узнать стоимость <em>↗</em></a><a href="#tasks">Оценить эффект <em>↓</em></a></div></div>
+<div class=briefing><p>Свяжу сайт, чаты и CRM, чтобы заявки не терялись, а менеджеры отвечали клиентам без ручного ввода данных.</p><div><a href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Узнать стоимость <em>↗</em></a><a href="#tasks">Найти решение <em>↓</em></a></div></div>
 </div></div>
 <div id="readLine" aria-hidden="true"></div><a id="quick" href="https://t.me/demakovmikhail" hidden>Обсудить проект ↗</a><div class=names><span>Проекты</span><button onclick="show(0)">PME CRM</button><button onclick="show(2)">Easy Rent</button><button onclick="show(4)">CCHINO</button><button onclick="show(5)">FinHome</button><button onclick="show(14)">VIBELAB</button></div>
 <main><div class="pitch" id="tasks">
 <div class=label>Михаил Демаков · разработчик</div>
-<h2>Сколько часов<br><i>можно вернуть?</i></h2>
+<h2>Где команда<br><i>теряет время?</i></h2>
 <div class="costIntro"><div id="clockCost">
-<label class="pick">Выберите задачу команды
-<select id="operation"><option>Заявки в CRM</option><option>Ответы о ценах</option><option>Прайсы поставщиков</option><option>Задания на баннеры</option></select></label>
-<div id="manual" class="story"></div>
-<button type="button" id="power" aria-pressed="false">⏻ Выключить рутину</button>
-<div class="fine">Для примера подставлены условные числа. Введите объём работы одного человека и время на одну операцию.</div>
-<div class="metrics">
+<div class="flow" role="group" aria-label="Выберите проблему"><button type="button">Заявки теряются</button><button type="button">Часто спрашивают цену</button><button type="button">Прайсы вводят вручную</button><button type="button">Долго готовить баннеры</button></div><div class="route" aria-live="polite"><div><strong>Сейчас</strong><span id="path0"></span></div><div><strong>Что я настрою</strong><span id="path1"></span></div><div><strong>Что изменится</strong><span id="path2"></span></div></div><button id="trial" type="button"></button><strong class="estimateTitle">Сколько времени можно вернуть?</strong><div class="fine">Это пример. Укажите объём работы одного сотрудника и время на одну операцию. Передвиньте шкалу, чтобы проверить разные варианты.</div><div class="metrics">
 <label>Раз в день<input id="numberOps" type="number" min="1" max="100000" value="12" required></label>
 <label>Дней в месяц<input id="daysOp" type="number" min="1" max="31" value="22" required></label>
 <label>Сотрудников<input id="team" type="number" min="1" max="10000" value="1" required></label>
-<label>Сейчас, мин<input id="minutesOp" type="number" min="1" max="1440" value="5" required></label>
+<label>Минут на задачу<input id="minutesOp" type="number" min="1" max="1440" value="5" required></label>
 </div>
 <div class="lineCost"><label for="timeMonth">Сколько минут останется на одну операцию после автоматизации?</label><b id="timeOut"></b></div>
 <input id="timeMonth" type="range" min="0" max="5" value="1">
@@ -457,14 +468,14 @@ toggle.onclick=()=>{themeMode(document.documentElement.dataset.theme==='dark'?'l
 <div id="cost" class="metrics" hidden><label>Расходы, которые исчезнут, ₽/мес.<input type="number" min="0" max="100000000" id="cut" required></label></div>
 <div id="budget" class="metrics" hidden><label>Внедрение, ₽<input id="setup" type="number" min="0" max="100000000" required></label><label>Поддержка и сервисы, ₽/мес.<input id="support" type="number" min="0" max="100000000" required></label></div>
 <div id="gross" aria-live="polite"></div><div class="fine" id="explain"></div></details>
-<div class="cash"><a id="discussCost" href="https://t.me/demakovmikhail">Обсудить мой расчёт ↗</a><a id="seeExample" href="#exampleTask">Посмотреть решение ↓</a></div>
+<div class="cash"><a id="discussCost" href="https://t.me/demakovmikhail">Обсудить мой расчёт ↗</a><a id="seeExample" href="#exampleTask">Как проверить эффект ↓</a></div>
 <div class="fine">Расчёт останется у вас. В форме можно проверить текст и отправить его по почте или в Telegram.</div></div>
 <details id="chooser"><summary>Подобрать решение для моей команды</summary><label>Где сейчас ведёте работу?<select id="toolsUsed"><option>Excel или таблицы</option><option>1С</option><option>Мессенджеры</option><option>CRM</option><option>Другое</option></select></label><label>В какой сфере вы работаете?<select id="sector"><option>Услуги</option><option>Торговля</option><option>Производство</option><option>Другая сфера</option></select></label><label>Что занимает больше всего времени?<select id="need"><option value="0">Обработка заявок</option><option value="1">Продажи</option><option value="2">Работа с документами</option><option value="3">Подготовка рекламных материалов</option></select></label><label>Сколько сотрудников участвует?<input id="staffCount" type="number" min="1" max="10000" required inputmode="numeric" value="1"></label><button id="matchTask">Показать решение ↓</button></details>
 </div><div id="exampleTask" class="demoBar scenarios">
-<div class="flow" role="group" aria-label="Выберите задачу"><button>Заявки</button><button>Продажи</button><button>Документы</button><button>ИИ</button></div>
-<div class="scenarioBody" aria-live="polite"><h3></h3><p></p><div class="outcome"><strong>Результат</strong><span></span></div></div>
+
+<div class="scenarioBody" aria-live="polite"><h3></h3><p></p><div class="outcome"><strong>Что измерим</strong><span></span></div></div>
 <button id="caseLink"></button></div>
-<a id="consult" class="cta" href="https://t.me/demakovmikhail">Получить разбор моего бизнеса ↗︎</a>
+<a id="consult" class="cta" href="https://t.me/demakovmikhail">Обсудить пробный запуск ↗︎</a>
 <p class="note">Опишите один рабочий пример без данных клиентов. Предложу, что автоматизировать первым, как проверить результат и от чего зависит цена.</p>
 </div>
 <div class=deck id=showcase><div class=stage><button class=screen id=preview aria-label="Увеличить экран" onclick="enlarge()"></button>
@@ -483,12 +494,12 @@ toggle.onclick=()=>{themeMode(document.documentElement.dataset.theme==='dark'?'l
 <section id=skills><div class=label>Что можно заказать</div><h2>Услуги <i>и сроки</i></h2>
 <p class=wide>Выберите задачу и посмотрите похожий проект. Сроки на карточках — ориентир для первой версии после получения материалов. Стоимость и дату показа согласуем до начала работы.</p>
 <div class="guides"><a href="./crm/">Разработка CRM под заказ →</a><a href="./sites/">Создание сайтов и QR-меню для кафе →</a><a href="./bots/">Разработка Telegram-ботов и ИИ-помощников →</a></div><div class=offers>
-<article><div class="offerHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3Z M9 4V20 M15 4V20 M5 9H7 M11 13H13 M17 7H19"/></svg><small>3–6 недель</small></div><div class="category">CRM для команды</div><h3>У каждой заявки есть ответственный</h3><p>Настрою очередь заявок и историю клиента. При передаче смены сразу видно, кому перезвонить, кто ждёт оплаты и кому пора выдать заказ.</p><a class=quote href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20CRM%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Обсудить CRM ↗︎</a><button onclick="examples(1)">Примеры CRM ↗</button></article>
-<article><div class="offerHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V19H3Z M3 10H21 M7 7.5H9"/></svg><small>3–7 рабочих дней</small></div><div class="category">Сайты и онлайн-меню</div><h3>От выбора до заказа на одной странице</h3><p>Соберу каталог с ценами, фото и кнопкой заказа. Для кафе добавлю меню по QR-коду с выбором языка.</p><a class=quote href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B8%D0%BB%D0%B8%20%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D0%BC%D0%B5%D0%BD%D1%8E.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Оценить сайт ↗︎</a><button onclick="examples(3)">Посмотреть сайты ↗</button></article>
-<article><div class="offerHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V17H10L5 21V17H3Z M7 9H17 M7 13H13"/></svg><small>5–15 рабочих дней</small></div><div class="category">ИИ и Telegram-боты</div><h3>Менеджер сразу видит суть запроса</h3><p>Бот уточнит детали и подготовит ответ по вашим материалам. Сотрудник проверит текст перед отправкой.</p><a class=quote href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%98%D0%98-%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%BD%D0%B8%D0%BA%D0%B0%20%D0%B8%D0%BB%D0%B8%20Telegram-%D0%B1%D0%BE%D1%82%D0%B0.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Оценить бота ↗︎</a><button onclick="examples(4)">Примеры помощников ↗</button></article>
-<article><div class="offerHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2H19V22H5Z M8 7H16 M8 12H10 M14 12H16 M8 17H10 M14 17H16"/></svg><small>1–3 недели</small></div><div class="category">Веб-приложения</div><h3>Расчёт заказа прямо с телефона</h3><p>Перенесу ваши формулы в калькулятор. Менеджер выберет параметры и сразу назовёт клиенту цену с учётом доплат и скидок.</p><a class=quote href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B5%D0%B1-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Оценить сервис ↗︎</a><button onclick="examples(2)">Открыть сервисы ↗</button></article>
-<article><div class="offerHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H14L19 8V21H6Z M14 3V8H19 M9 12H16 M9 16H14"/></svg><small>2–5 рабочих дней</small></div><div class="category">Документы и данные</div><h3>Один файл заполняет несколько форм</h3><p>Настрою перенос данных из прайса в ваши шаблоны. Сначала сверим артикулы, единицы измерения и суммы на небольшой выборке.</p><a class=quote href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8E%20%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Обсудить шаблоны ↗︎</a><button onclick="show(10)">Пример для Битрикс24 ↗</button></article>
-<article><div class="offerHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V19H3Z M10 9L15 12L10 15Z"/></svg><small>3–10 рабочих дней</small></div><div class="category">Аватары и видео</div><h3>Новая акция без повторной съёмки</h3><p>Соберу ролик с цифровым ведущим или анимацией. В следующем выпуске можно поменять цены и текст, сохранив фирменный стиль.</p><a class=quote href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%B8%D0%BB%D0%B8%20%D1%86%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%B0%D0%B2%D0%B0%D1%82%D0%B0%D1%80%D0%B0.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Оценить ролик ↗︎</a><button onclick="show(13)">Посмотреть AI Avatar ↗</button></article>
+<article><div class="offerHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V20H3Z M9 4V20 M15 4V20 M5 9H7 M11 13H13 M17 7H19"/></svg><small>3–6 недель</small></div><div class="category">CRM для команды</div><h3>Кто отвечает за заявку после смены?</h3><p>Настрою очередь заявок и историю клиента. При передаче смены сразу видно, кому перезвонить, кто ждёт оплаты и кому пора выдать заказ.</p><a class=quote href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20CRM%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%BE%D0%BC%D0%B0%D0%BD%D0%B4%D1%8B.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Обсудить CRM ↗︎</a><button onclick="examples(1)">Примеры CRM ↗</button></article>
+<article><div class="offerHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V19H3Z M3 10H21 M7 7.5H9"/></svg><small>3–7 рабочих дней</small></div><div class="category">Сайты и онлайн-меню</div><h3>Клиенту приходится писать, чтобы узнать цену?</h3><p>Соберу каталог с ценами, фото и кнопкой заказа. Для кафе добавлю меню по QR-коду с выбором языка.</p><a class=quote href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B8%D0%BB%D0%B8%20%D0%BE%D0%BD%D0%BB%D0%B0%D0%B9%D0%BD-%D0%BC%D0%B5%D0%BD%D1%8E.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Оценить сайт ↗︎</a><button onclick="examples(3)">Посмотреть сайты ↗</button></article>
+<article><div class="offerHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V17H10L5 21V17H3Z M7 9H17 M7 13H13"/></svg><small>5–15 рабочих дней</small></div><div class="category">ИИ и Telegram-боты</div><h3>Менеджер задаёт одни и те же вопросы?</h3><p>Бот уточнит детали и подготовит ответ по вашим материалам. Сотрудник проверит текст перед отправкой.</p><a class=quote href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%98%D0%98-%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%BD%D0%B8%D0%BA%D0%B0%20%D0%B8%D0%BB%D0%B8%20Telegram-%D0%B1%D0%BE%D1%82%D0%B0.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Оценить бота ↗︎</a><button onclick="examples(4)">Примеры помощников ↗</button></article>
+<article><div class="offerHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2H19V22H5Z M8 7H16 M8 12H10 M14 12H16 M8 17H10 M14 17H16"/></svg><small>1–3 недели</small></div><div class="category">Веб-приложения</div><h3>Цена зависит от десятка условий?</h3><p>Перенесу ваши формулы в калькулятор. Менеджер выберет параметры и сразу назовёт клиенту цену с учётом доплат и скидок.</p><a class=quote href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B5%D0%B1-%D0%BF%D1%80%D0%B8%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Оценить сервис ↗︎</a><button onclick="examples(2)">Открыть сервисы ↗</button></article>
+<article><div class="offerHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H14L19 8V21H6Z M14 3V8H19 M9 12H16 M9 16H14"/></svg><small>2–5 рабочих дней</small></div><div class="category">Документы и данные</div><h3>Данные приходится вводить дважды?</h3><p>Настрою перенос данных из прайса в ваши шаблоны. Сначала сверим артикулы, единицы измерения и суммы на небольшой выборке.</p><a class=quote href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8E%20%D0%B4%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%BE%D0%B2.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Обсудить шаблоны ↗︎</a><button onclick="show(10)">Пример для Битрикс24 ↗</button></article>
+<article><div class="offerHead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21V19H3Z M10 9L15 12L10 15Z"/></svg><small>3–10 рабочих дней</small></div><div class="category">Аватары и видео</div><h3>На каждую акцию нужна новая съёмка?</h3><p>Соберу ролик с цифровым ведущим или анимацией. В следующем выпуске можно поменять цены и текст, сохранив фирменный стиль.</p><a class=quote href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%D1%80%D0%BE%D0%BB%D0%B8%D0%BA%20%D0%B8%D0%BB%D0%B8%20%D1%86%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%B0%D0%B2%D0%B0%D1%82%D0%B0%D1%80%D0%B0.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8.%20%D0%A7%D1%82%D0%BE%20%D0%BF%D1%80%D0%B8%D1%81%D0%BB%D0%B0%D1%82%D1%8C%20%D0%B4%D0%BB%D1%8F%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D0%B8%3F">Оценить ролик ↗︎</a><button onclick="show(13)">Посмотреть AI Avatar ↗</button></article>
 </div>
 <a class=more href="#work" onclick="filter(6)">Пример технической документации ↓</a> <button class=more onclick="show(15)">Обучение работе с ИИ ↗</button>
 </section>
@@ -500,7 +511,7 @@ toggle.onclick=()=>{themeMode(document.documentElement.dataset.theme==='dark'?'l
 <details><summary>Что будет, если найдётся ошибка?</summary><p>Предлагаю закрепить в договоре бесплатное исправление ошибок, при которых результат расходится с согласованным заданием. Срок гарантии и время реакции определим до старта. Новые функции оценим отдельно.</p></details>
 <details><summary>Как понять, окупится ли автоматизация?</summary><p>Замерьте время на нескольких обычных задачах и сравните с пробным запуском. Для окупаемости разделите цену внедрения на ежемесячное снижение расходов за вычетом поддержки. Если оклад остаётся прежним, проверьте, на какие дополнительные заказы хватит времени и есть ли на них спрос.</p></details><details><summary>Что входит в стоимость?</summary><p>В предложении разделю разработку, правки и поддержку после запуска. Если нужны платные сервисы, хостинг или доступ к ИИ, отдельно укажу регулярные расходы. Дополнительные работы согласуем до их начала.</p></details>
 </section>
-<section class=contact><div class=contact-panel><h2>Что можно <i>автоматизировать?</i></h2><p>«Получаем заявки в трёх чатах. Хочу видеть, кому ещё не ответили» — такого сообщения уже достаточно.</p><p>Напишите мне по почте или в Telegram. Уточню детали и предложу, что включить в первую версию, сколько времени она займёт и как оценить стоимость.</p><a class=cta href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82.%20%D0%9C%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D1%81%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%BE%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%3F">Получить бесплатный разбор ↗</a></div></section><dialog id="leadBox" aria-labelledby="leadTitle">
+<section class=contact><div class=contact-panel><h2>С чего <i>начать?</i></h2><p>Напишите, что приходится повторять каждый день. Например, «получаем заявки в трёх чатах и к вечеру не знаем, кому ещё не ответили».</p><p>На бесплатном разборе предложу первый шаг, объясню, как проверить результат, и дам ориентир по срокам и стоимости.</p><a class=cta href="https://t.me/demakovmikhail?text=%D0%9C%D0%B8%D1%85%D0%B0%D0%B8%D0%BB%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82.%20%D0%9C%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C%20%D1%81%20%D0%BA%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%BE%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B7%D0%B0%D0%B4%D0%B0%D1%87%D0%B8%3F">Получить бесплатный разбор ↗</a></div></section><dialog id="leadBox" aria-labelledby="leadTitle">
 <button type="button" id="leadClose" aria-label="Закрыть форму">×</button>
 <small>БЕСПЛАТНЫЙ РАЗБОР</small>
 <h2 id="leadTitle">Что вы хотите упростить в работе?</h2>
@@ -641,17 +652,15 @@ function playDemo(){
 stages.forEach((button,i)=>button.onclick=()=>{stopDemo();step(i)})
 panel.querySelector('#replay').onclick=playDemo
 detail.addEventListener('close',stopDemo)
-const tasksList=[
-[0,'Кто ответит клиенту после смены?','Соберу обращения в CRM. У каждой заявки будут статус, ответственный и следующий шаг.','Менеджер открывает смену и сразу видит, кто ждёт ответа или выдачи.','наладить учёт заявок'],
-[4,'Каждый день спрашивают цены?','Соберу сайт с фото, ценами и вариантами заказа. Для кафе добавлю меню по QR-коду на нескольких языках.','Гость сам выбирает блюда на своём языке. Команде остаётся принять заказ.','показать цены и упростить заказ на сайте'],
-[10,'Переносите прайсы вручную?','Настрою разбор писем поставщиков. Конвертер разнесёт артикулы, цены и количество по столбцам.','Менеджер проверяет спорные строки и загружает готовую таблицу в CRM.','автоматизировать обработку документов'],
-[17,'На каждый баннер пишете новое задание?','Настрою ИИ-помощника под ваш стиль. Он предложит варианты оформления по фото товара и подготовит описание для генерации.','Вы выбираете идею и получаете готовое задание для создания изображения.','внедрить ИИ для подготовки рекламных материалов']
-]
+const routes=[["Заявки теряются","Заявки приходят в разные чаты. При передаче смены непонятно, кому ещё не ответили.","Свяжу каналы с CRM. У каждого обращения появятся ответственный, статус и срок следующего шага.","В начале смены менеджер видит очередь клиентов, которым нужно ответить.","Заявки в CRM","Проверка на смене","Отправим тестовые заявки из двух каналов и передадим смену. Проверим, сможет ли второй менеджер продолжить диалог без поиска по чатам.","Сравним время до первого ответа и число заявок без ответственного до и после запуска.","наладить учёт заявок",0],["Часто спрашивают цену","Пока менеджер ищет актуальную цену и фото, покупатель ждёт ответа.","Соберу каталог с ценами, вариантами и кнопкой заказа. Для кафе добавлю QR-меню на нескольких языках.","Покупатель выбирает сам. Менеджер получает заказ с конкретными позициями.","Ответы о ценах","Проверка с телефона","Откроем каталог по ссылке, найдём позицию и оформим тестовый заказ. Сверим цену и состав заказа у менеджера.","Сравним число уточнений о цене на десять заказов и время на обработку одного заказа.","упростить выбор и заказ на сайте",4],["Прайсы вводят вручную","Поставщики присылают разные таблицы. Менеджер копирует строки и рискует перепутать цену или единицу измерения.","Настрою разбор прайсов под ваш шаблон. Артикулы, цены и количество попадут в нужные столбцы, спорные строки останутся на проверку.","Менеджер проверяет исключения и загружает готовую таблицу в CRM.","Прайсы поставщиков","Проверка на одном прайсе","Возьмём обезличенный файл с разными единицами измерения и пропущенной ценой. Сверим результат с таблицей, подготовленной вручную.","Сравним время до готового файла, число расхождений и строки, которые потребовали ручной проверки.","автоматизировать обработку прайсов",10],["Долго готовить баннеры","Для каждой акции приходится заново объяснять стиль, формат и требования к баннеру.","Соберу шаблон задания и настрою ИИ-помощника. По фото товара и условиям акции он подготовит черновик.","Команда проверяет текст и детали акции, сохраняя единый стиль для всей серии.","Задания на баннеры","Проверка на новой акции","Подготовим задания для двух товаров по одному шаблону. Сверим цены, даты и требования к оформлению с исходными материалами.","Сравним время до согласованного задания и количество правок на один баннер.","ускорить подготовку заданий на баннеры",17]]
+const tasksList=routes.map(p=>[p[9],p[5],p[6],p[7],p[8]])
 const choices=[...document.querySelectorAll('#tasks .flow button')]
 const answer=document.querySelector('.scenarioBody')
 const caseBtn=document.getElementById('caseLink')
 function chooseTask(n){
  const [id,q,solution,result,intent]=tasksList[n]
+ for(let i=0;i<3;i++)document.getElementById('path'+i).textContent=routes[n][i+1]
+ const trial=document.getElementById('trial');trial.textContent='Открыть пример · '+data[id][1]+' ↗';trial.onclick=()=>show(id)
  choices.forEach((el,k)=>el.setAttribute('aria-pressed',String(n===k)))
  answer.querySelector('h3').textContent=q
  answer.querySelector('p').textContent=solution
@@ -678,26 +687,18 @@ if(motionOK.matches && 'IntersectionObserver' in window){
 
 ;(()=>{
 const by=id=>document.getElementById(id), val=id=>Number(by(id).value),fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2}),put=(id,v)=>by(id).textContent=v
-const examples=[
-[12,5,1,'Менеджер копирует контакты из чата, создаёт карточку и назначает ответственного.','CRM создаёт карточку и назначает ответственного. Менеджер проверяет данные и отвечает.'],
-[20,4,1,'Сотрудник ищет актуальную цену и каждый раз переписывает ответ.','Клиент видит цены на сайте. Сотрудник уточняет детали заказа.'],
-[4,25,2,'Менеджер переносит артикулы, количество и цены из письма в таблицу.','Конвертер собирает таблицу. Менеджер сверяет спорные строки перед импортом в CRM.'],
-[3,20,5,'Для каждого товара приходится заново описывать стиль и композицию баннера.','ИИ готовит черновик задания по фото и шаблону. Вы проверяете детали.']]
-const op=by('operation'),power=by('power'),slider=by('timeMonth'),link=by('discussCost')
-function story(on){
- power.setAttribute('aria-pressed',String(on))
- power.textContent=on?'↶ Показать, как было':'⏻ Выключить рутину'
- put('manual',(on?'После автоматизации. ':'Сейчас. ')+examples[op.selectedIndex][on?4:3])
-}
-power.onclick=()=>story(power.getAttribute('aria-pressed')!=='true')
+const examples=[[12,5,1],[20,4,1],[4,25,2],[3,20,5]]
+const slider=by('timeMonth'),link=by('discussCost'),historyByTask=[]
+let active=-1
 function selectOp(i){
- op.selectedIndex=i;by('need').value=String(i)
- const [count,before,after]=examples[i]
- by('numberOps').value=count;by('minutesOp').value=before;slider.max=before;slider.value=after
- story(false);refresh()
+ if(i===active)return
+ if(active>=0)historyByTask[active]=[by('numberOps').value,by('minutesOp').value,slider.value]
+ active=i;by('need').value=String(i)
+ const [count,before,after]=historyByTask[i]||examples[i]
+ by('numberOps').value=count;by('minutesOp').value=before;slider.max=before||1;slider.value=after
+ refresh()
 }
-op.onchange=()=>{chooseTask(op.selectedIndex);selectOp(op.selectedIndex)}
-choices.forEach((button,i)=>button.addEventListener('click',()=>{if(i!==op.selectedIndex)selectOp(i)}))
+choices.forEach((button,i)=>button.addEventListener('click',()=>selectOp(i)))
 function refresh(){
  const mode=by('mode').value,markup=by('basis').value==='markup'
  for(const id of ['time','cost','orders'])by(id).hidden=id!==mode
@@ -712,9 +713,9 @@ function refresh(){
  put('timeOut',after+' мин');put('maxTime',slider.max+' мин')
  const valid=ids=>ids.every(id=>by(id).validity.valid)
  const ok=valid(['minutesOp','numberOps','daysOp','team'])&&count*before<=1440
- put('timeSaved',ok?fmt(total)+' операций в месяц · '+fmt(total*before/60)+' ч → '+fmt(total*after/60)+' ч':'Проверьте значения. На одного человека приходится не более 24 часов в сутки.')
- put('savedCash',ok?fmt(free)+' ч в месяц':'—')
- put('annual',ok?'Столько времени может освободиться у команды. Это '+fmt(free/8)+' рабочих дней по 8 часов.':'')
+ put('timeSaved',ok?'Операций в месяц — '+fmt(total)+'. Сейчас — '+fmt(total*before/60)+' ч. После — '+fmt(total*after/60)+' ч.':'Проверьте поля. Укажите целые числа от 1, не более 31 дня и 24 часов работы в сутки.')
+ put('savedCash',ok?(free?'До '+fmt(free)+' ч в месяц':'Время не меняется'):'—')
+ put('annual',ok?(free?'Столько времени может освободиться у команды. В пересчёте на 8-часовые смены — '+fmt(free/8)+'.':'Попробуйте уменьшить время на шкале. Проверьте оценку на пробном запуске.'):'')
  link.hidden=!ok
  let result='',hint='',extra=''
  if(mode==='time'){
@@ -732,7 +733,7 @@ function refresh(){
  put('gross',ok?result||'Заполните поля расчёта и проверьте значения.':'Сначала проверьте данные о времени.')
  put('explain',hint)
  if(by('money').open&&result)extra=' '+result
- link.href='https://t.me/demakovmikhail?text='+encodeURIComponent('Михаил, здравствуйте! Задача — '+op.value.toLowerCase()+'. На человека: '+count+' раз в день, '+days+' дн./мес., сотрудников — '+team+'. Если сократить время с '+before+' до '+after+' мин, освободится '+fmt(free)+' ч/мес.'+extra+' Реально ли это и сколько стоит внедрение?')
+ link.href='https://t.me/demakovmikhail?text='+encodeURIComponent('Михаил, здравствуйте! Задача — '+routes[active][4].toLowerCase()+'. Операций в день на человека — '+count+', '+days+' дн./мес., сотрудников — '+team+'. Если сократить время с '+before+' до '+after+' мин, освободится '+fmt(free)+' ч/мес.'+extra+' Реально ли это и сколько стоит внедрение?')
 }
 by('clockCost').addEventListener('input',refresh)
 by('money').ontoggle=refresh
@@ -806,7 +807,7 @@ document.addEventListener('click',e=>{
  if(!note.value.trim()||note.value===prefill){
  const idx=Array.from(document.querySelectorAll('#skills .quote')).indexOf(a)
  type.selectedIndex=idx>=0?idx+1:a.id==='discussCost'?4:0
- prefill=(a.id==='discussCost'||a.id==='consult'||a.classList.contains('askCase'))?draft.replace(/^Михаил, здравствуйте!\s*/,''):''
+ prefill=(a.id==='discussCost'||a.id==='consult'||a.classList.contains('askCase')||idx>=0)?draft.replace(/^Михаил, здравствуйте!\s*/,''):''
  note.value=prefill
  }
  update();box.showModal();box.scrollTop=0
